@@ -63,6 +63,20 @@
       z-index: 0;
     }
 
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(70% 45% at 50% 28%, rgba(232, 198, 125, 0.14) 0%, transparent 70%);
+      opacity: 0.5;
+      animation: auraBreath 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes auraBreath {
+      0% { opacity: 0.35; transform: scale(0.96); }
+      100% { opacity: 0.78; transform: scale(1.06); }
+    }
+
     #particles {
       position: fixed;
       top: 0;
@@ -100,13 +114,128 @@
       opacity: 0.85;
     }
 
-    .reveal { opacity: 0; transform: translateY(18px); animation: fadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .reveal.d1 { animation-delay: 0.05s; }
-    .reveal.d2 { animation-delay: 0.14s; }
-    .reveal.d3 { animation-delay: 0.24s; }
-    .reveal.d4 { animation-delay: 0.34s; }
-    .reveal.d5 { animation-delay: 0.44s; }
+    /* Brand intro splash + FLIP fly-to-header */
+    .intro-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .intro-backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-aura {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 38% at 50% 48%, rgba(201, 159, 83, 0.22) 0%, transparent 72%);
+      opacity: 0;
+      animation: introAuraIn 0.6s ease forwards;
+    }
+
+    @keyframes introAuraIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .intro-logo-stage {
+      position: relative;
+      z-index: 2;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: scale(1.22);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+    }
+
+    .intro-logo-stage.bloom {
+      opacity: 1;
+      transform: scale(1.36);
+    }
+
+    .intro-sheen {
+      position: absolute;
+      inset: -16px -24px;
+      background: linear-gradient(110deg, transparent 34%, rgba(255, 240, 200, 0.26) 50%, transparent 66%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .intro-logo-stage.bloom .intro-sheen {
+      animation: introSheen 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+
+    @keyframes introSheen {
+      to { transform: translateX(120%); }
+    }
+
+    .intro-caption {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    .intro-caption.show {
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+
+    .intro-caption.hide {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    #brandLogo {
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    body.intro-done #brandLogo {
+      opacity: 1;
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); }
+    body.is-ready .reveal { animation: fadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .reveal.d1 { animation-delay: 0.04s; }
+    .reveal.d2 { animation-delay: 0.12s; }
+    .reveal.d3 { animation-delay: 0.22s; }
+    .reveal.d4 { animation-delay: 0.32s; }
+    .reveal.d5 { animation-delay: 0.42s; }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .topbar-reveal { opacity: 0; transition: opacity 0.55s ease; }
+    body.is-ready .topbar-reveal { opacity: 1; }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     .topbar {
       display: flex;
@@ -299,9 +428,28 @@
       z-index: 30;
       opacity: 1;
       filter: brightness(1);
-      transform: translate3d(0, 0, 0) scale(1) rotate(0deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transform: translate3d(var(--drag-x, 0px), 0, 0) scale(1) rotate(0deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       border-color: rgba(232, 198, 125, 0.48);
       box-shadow: 0 26px 58px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(232, 198, 125, 0.36), 0 0 38px rgba(201, 159, 83, 0.18);
+    }
+
+    .cert-card.pos-active.just-signed {
+      border-color: rgba(232, 198, 125, 0.82);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(232, 198, 125, 0.65), 0 0 42px rgba(232, 198, 125, 0.32);
+    }
+
+    .cert-card.pos-outgoing { z-index: 22; }
+    .cert-card.pos-wrap { z-index: 8 !important; }
+
+    .deck-stage.is-stacked .cert-card {
+      opacity: 0 !important;
+      transform: translate3d(0, 18px, 0) scale(0.88) rotate(0deg) !important;
+      pointer-events: none;
+    }
+
+    .deck-stage.is-stacked .cert-card.pos-active {
+      opacity: 0.92 !important;
+      transform: translate3d(0, 12px, 0) scale(0.93) rotate(0deg) !important;
     }
 
     .cert-card.pos-active .cert-accent-line { opacity: 1; }
@@ -416,11 +564,40 @@
 
     .cert-card.pos-active .cert-state { color: var(--accent-bright); }
 
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 16px 20px;
+    }
+
+    .deck-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(22, 15, 10, 0.72);
+      color: var(--accent-bright);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .deck-nav-btn:hover { border-color: rgba(232, 198, 125, 0.48); background: rgba(34, 23, 15, 0.9); }
+    .deck-nav-btn:active { transform: scale(0.92); }
+
     .deck-tabs {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin: 4px 22px 20px;
+      gap: 7px;
+      margin: 0;
     }
 
     .deck-tab {
@@ -554,6 +731,12 @@
 
     .cta-btn:active { transform: scale(0.98); }
     .cta-accent { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #140d07; }
+    .cta-price-label { display: inline-block; }
+    .cta-price-label.pop { animation: pricePop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pricePop {
+      0% { opacity: 0.4; transform: translateY(4px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
@@ -562,13 +745,10 @@
     <div class="bg-layer"></div>
     <canvas id="particles"></canvas>
 
-    <div class="content">
-      <div class="demo-bar">
-        <span class="demo-bar-dot"></span>
-        <span>Демо-прототип для Golden Thai Spa</span>
-      </div>
-
-      <div class="topbar reveal d1">
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+      <div class="intro-backdrop" id="introBackdrop"><div class="intro-aura"></div></div>
+      <div class="intro-logo-stage" id="introLogoStage">
+        <div class="intro-sheen"></div>
         <div class="brand-lockup">
           <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="18" cy="18" r="16.5" stroke="#E8C67D" stroke-opacity="0.5" stroke-width="1"/>
@@ -582,7 +762,31 @@
             <span class="brand-sub">Spa · Almaty</span>
           </div>
         </div>
-        <div class="season-pill">
+      </div>
+      <div class="intro-caption" id="introCaption">Подарочный сертификат</div>
+    </div>
+
+    <div class="content">
+      <div class="demo-bar topbar-reveal">
+        <span class="demo-bar-dot"></span>
+        <span>Демо-прототип для Golden Thai Spa</span>
+      </div>
+
+      <div class="topbar">
+        <div class="brand-lockup" id="brandLogo">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="#E8C67D" stroke-opacity="0.5" stroke-width="1"/>
+            <path d="M18 8C20.2 12.4 20.6 16.5 18 22C15.4 16.5 15.8 12.4 18 8Z" stroke="#E8C67D" stroke-width="1.25"/>
+            <path d="M18 22C13.8 19.6 11.4 16.4 11 12.2C14.7 13.7 16.8 16.8 18 22Z" stroke="#E8C67D" stroke-opacity="0.82" stroke-width="1.15"/>
+            <path d="M18 22C22.2 19.6 24.6 16.4 25 12.2C21.3 13.7 19.2 16.8 18 22Z" stroke="#E8C67D" stroke-opacity="0.82" stroke-width="1.15"/>
+            <path d="M11 24.5C13.5 23.2 22.5 23.2 25 24.5" stroke="#E8C67D" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Golden Thai</span>
+            <span class="brand-sub">Spa · Almaty</span>
+          </div>
+        </div>
+        <div class="season-pill topbar-reveal">
           <span class="season-dot"></span>
           Новый год 2027
         </div>
@@ -599,7 +803,7 @@
         <span class="swipe-hint">Нажмите или смахните ← →</span>
       </div>
 
-      <div class="deck-stage reveal d3" id="deck">
+      <div class="deck-stage reveal d3 is-stacked" id="deck">
         <div class="cert-card pos-left-1" data-index="0" data-name="Балийский / Hot Oil массаж (60 мин)" data-price="25 000 ₸">
           <div class="cert-accent-line"></div>
           <div class="sheen"></div>
@@ -669,13 +873,17 @@
         </div>
       </div>
 
-      <div class="deck-tabs reveal d3" id="deckTabs">
-        <button class="deck-tab" data-index="0">25 000 ₸</button>
-        <button class="deck-tab active" data-index="1">37 000 ₸</button>
-        <button class="deck-tab" data-index="2">65 000 ₸</button>
+      <div class="deck-controls reveal d3">
+        <button class="deck-nav-btn" id="prevCard" aria-label="Предыдущий сертификат" type="button">‹</button>
+        <div class="deck-tabs" id="deckTabs">
+          <button class="deck-tab" data-index="0">25 000 ₸</button>
+          <button class="deck-tab active" data-index="1">37 000 ₸</button>
+          <button class="deck-tab" data-index="2">65 000 ₸</button>
+        </div>
+        <button class="deck-nav-btn" id="nextCard" aria-label="Следующий сертификат" type="button">›</button>
       </div>
 
-      <div class="panel reveal d4">
+      <div class="panel scroll-reveal">
         <div class="panel-title">Подписать сертификат</div>
         <div class="field">
           <label for="recipient">Кому подарок? (необязательно)</label>
@@ -688,7 +896,7 @@
         <div class="live-tip">Подпись сразу появится на карточке сертификата выше ↑</div>
       </div>
 
-      <div class="panel reveal d5">
+      <div class="panel scroll-reveal">
         <div class="panel-title">Условия и как получить</div>
         <ul class="info-list">
           <li><strong>Срок действия — 3 месяца</strong> со дня покупки. Получатель сам выбирает удобный день и время визита.</li>
@@ -697,7 +905,7 @@
         </ul>
       </div>
 
-      <div class="footer-sign reveal d5">
+      <div class="footer-sign scroll-reveal">
         Golden Thai Spa · Алматы, пр. Достык, 44<br>
         WhatsApp: +7 701 188-80-55 · @golden.thai_spa
       </div>
@@ -716,32 +924,60 @@
     const deck = document.getElementById('deck');
     const cards = Array.from(document.querySelectorAll('.cert-card'));
     const tabs = Array.from(document.querySelectorAll('.deck-tab'));
+    const prevBtn = document.getElementById('prevCard');
+    const nextBtn = document.getElementById('nextCard');
     const buyBtn = document.getElementById('buyBtn');
     const recipientInput = document.getElementById('recipient');
     const senderInput = document.getElementById('sender');
     const liveSigns = Array.from(document.querySelectorAll('.cert-live-sign'));
 
+    const n = cards.length;
     let activeIndex = 1;
+    let currentDiffs = cards.map((_, i) => {
+      let d = (i - activeIndex + n) % n;
+      return d === 2 ? -1 : d;
+    });
+    let wrapTimer = null;
+    let signGlowTimer = null;
 
-    function applyDeckPositions(index) {
-      activeIndex = index;
-      cards.forEach((card, i) => {
-        card.classList.remove('pos-active', 'pos-left-1', 'pos-left-2', 'pos-right-1', 'pos-right-2');
-        const diff = i - index;
+    function applyDeckPositions(index, userInitiated = false) {
+      const normalized = ((index % n) + n) % n;
+      const prevDiffs = currentDiffs.slice();
+      activeIndex = normalized;
+
+      clearTimeout(wrapTimer);
+      currentDiffs = cards.map((card, i) => {
+        card.classList.remove('pos-active', 'pos-left-1', 'pos-right-1', 'pos-wrap', 'pos-outgoing');
+        let diff = (i - normalized + n) % n;
+        if (diff === 2) diff = -1;
+
         if (diff === 0) card.classList.add('pos-active');
         else if (diff === -1) card.classList.add('pos-left-1');
-        else if (diff === -2) card.classList.add('pos-left-2');
         else if (diff === 1) card.classList.add('pos-right-1');
-        else if (diff === 2) card.classList.add('pos-right-2');
+
+        if (prevDiffs[i] === 0 && diff !== 0) card.classList.add('pos-outgoing');
+        if (Math.abs(diff - prevDiffs[i]) === 2) card.classList.add('pos-wrap');
+
         card.querySelector('.cert-state').textContent = diff === 0 ? '✓ Выбран' : 'Выбрать';
+        return diff;
       });
-      tabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
-      const price = cards[index].dataset.price;
-      buyBtn.innerHTML = `<span class="cta-accent"></span><span>Заказать сертификат · ${price}</span>`;
+
+      wrapTimer = setTimeout(() => {
+        cards.forEach((c) => c.classList.remove('pos-wrap', 'pos-outgoing'));
+      }, 540);
+
+      tabs.forEach((tab, i) => tab.classList.toggle('active', i === normalized));
+      const price = cards[normalized].dataset.price;
+      buyBtn.innerHTML = `<span class="cta-accent"></span><span>Заказать сертификат · <span class="cta-price-label pop">${price}</span></span>`;
+      if (userInitiated && navigator.vibrate) navigator.vibrate(8);
+    }
+
+    function stepDeck(delta) {
+      applyDeckPositions(activeIndex + delta, true);
     }
 
     cards.forEach((card, idx) => {
-      card.addEventListener('click', () => applyDeckPositions(idx));
+      card.addEventListener('click', () => applyDeckPositions(idx, true));
       card.addEventListener('mousemove', (e) => {
         if (idx !== activeIndex) return;
         const rect = card.getBoundingClientRect();
@@ -760,20 +996,40 @@
       });
     });
 
-    tabs.forEach((tab, idx) => tab.addEventListener('click', () => applyDeckPositions(idx)));
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => applyDeckPositions(idx, true)));
+    prevBtn.addEventListener('click', () => stepDeck(-1));
+    nextBtn.addEventListener('click', () => stepDeck(1));
 
-    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') stepDeck(-1);
+      else if (e.key === 'ArrowRight') stepDeck(1);
+    });
+
+    let touchStartX = 0, touchStartY = 0, isDragging = false;
     deck.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].clientX;
       touchStartY = e.changedTouches[0].clientY;
+      isDragging = true;
+    }, { passive: true });
+
+    deck.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        const clamped = Math.max(-36, Math.min(36, dx * 0.35));
+        cards[activeIndex].style.setProperty('--drag-x', `${clamped.toFixed(1)}px`);
+      }
     }, { passive: true });
 
     deck.addEventListener('touchend', (e) => {
+      isDragging = false;
+      cards.forEach((c) => c.style.setProperty('--drag-x', '0px'));
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0 && activeIndex < cards.length - 1) applyDeckPositions(activeIndex + 1);
-        else if (dx > 0 && activeIndex > 0) applyDeckPositions(activeIndex - 1);
+      if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
+        stepDeck(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
 
@@ -799,6 +1055,12 @@
       else if (to) html = `<span>Кому:</span>${escapeHtml(to)}`;
       else if (from) html = `<span>От:</span>${escapeHtml(from)}`;
       liveSigns.forEach((el) => { el.innerHTML = html; el.classList.toggle('visible', Boolean(html)); });
+      const activeCard = cards[activeIndex];
+      if (activeCard && html) {
+        activeCard.classList.add('just-signed');
+        clearTimeout(signGlowTimer);
+        signGlowTimer = setTimeout(() => activeCard.classList.remove('just-signed'), 600);
+      }
     }
 
     recipientInput.addEventListener('input', updateLiveSign);
@@ -849,6 +1111,78 @@
       requestAnimationFrame(drawParticles);
     }
     drawParticles();
+
+    // Intro splash + FLIP fly-to-header + fan deck deal-out + scroll reveal
+    (function initExperience() {
+      const overlay = document.getElementById('introOverlay');
+      const backdrop = document.getElementById('introBackdrop');
+      const stage = document.getElementById('introLogoStage');
+      const caption = document.getElementById('introCaption');
+      const brandLogo = document.getElementById('brandLogo');
+      const scrollItems = Array.from(document.querySelectorAll('.scroll-reveal'));
+
+      function showScrollItems() {
+        if (!('IntersectionObserver' in window)) {
+          scrollItems.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        scrollItems.forEach((el) => io.observe(el));
+        setTimeout(() => scrollItems.forEach((el) => el.classList.add('in-view')), 1600);
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (overlay) overlay.style.display = 'none';
+        document.body.classList.add('is-ready', 'intro-done');
+        deck.classList.remove('is-stacked');
+        scrollItems.forEach((el) => el.classList.add('in-view'));
+        return;
+      }
+
+      const readyGate = Promise.race([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        new Promise((r) => setTimeout(r, 220))
+      ]);
+
+      readyGate.then(() => {
+        requestAnimationFrame(() => {
+          stage.classList.add('bloom');
+          caption.classList.add('show');
+        });
+
+        setTimeout(() => {
+          const fromRect = stage.getBoundingClientRect();
+          const toRect = brandLogo.getBoundingClientRect();
+          const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+          const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+
+          overlay.style.pointerEvents = 'none';
+          caption.classList.add('hide');
+          backdrop.style.opacity = '0';
+          stage.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1)`;
+        }, 480);
+
+        setTimeout(() => {
+          document.body.classList.add('is-ready');
+          deck.classList.remove('is-stacked');
+          showScrollItems();
+        }, 620);
+
+        setTimeout(() => {
+          document.body.classList.add('intro-done');
+          overlay.style.opacity = '0';
+          overlay.style.transition = 'opacity 0.14s ease';
+          setTimeout(() => { overlay.style.display = 'none'; }, 150);
+        }, 1120);
+      });
+    })();
   </script>
 </body>
 </html>
