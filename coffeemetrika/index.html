@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07100c">
+  <title>Кофеметрика — Подарочные кофейные абонементы · Усть-Каменогорск</title>
+  <meta name="description" content="Именные электронные подарочные сертификаты и кофейные абонементы в кофейню-ростерию «Кофеметрика», Усть-Каменогорск, ул. Крылова, 37.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07100c;
+      --bg-pine: #0d1e17;
+      --bg-espresso: #130d0a;
+      --surface: rgba(15, 29, 22, 0.78);
+      --surface-strong: rgba(13, 21, 17, 0.92);
+      --white: #f6f1e8;
+      --muted: #a9b0a6;
+      --dim: #6f796f;
+      --gold: #dfb878;
+      --gold-light: #f4dfb5;
+      --crema: #c28e4b;
+      --border: rgba(223, 184, 120, 0.18);
+      --aura-primary: rgba(223, 184, 120, 0.20);
+      --aura-secondary: rgba(26, 86, 62, 0.34);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #040907;
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      background: var(--bg);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 114px);
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.94);
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background:
+        radial-gradient(88% 46% at 86% 6%, var(--aura-primary) 0%, transparent 65%),
+        radial-gradient(80% 50% at 12% 34%, var(--aura-secondary) 0%, transparent 68%),
+        radial-gradient(90% 52% at 50% 98%, rgba(68, 42, 22, 0.28) 0%, transparent 70%),
+        linear-gradient(175deg, #0d1e17 0%, #07100c 52%, #130d0a 100%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.8s var(--ease-apple);
+    }
+
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(68% 44% at 50% 24%, var(--aura-primary) 0%, transparent 72%);
+      opacity: 0.52;
+      animation: auraBreath 12s ease-in-out infinite alternate;
+      transition: background 0.8s var(--ease-apple);
+    }
+
+    @keyframes auraBreath {
+      0% { opacity: 0.36; transform: scale(0.96); }
+      100% { opacity: 0.82; transform: scale(1.06); }
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content { position: relative; z-index: 2; }
+
+    /* Thin minimalist SVG garland along top */
+    .garland-wrap {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      right: 0;
+      height: 34px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .garland-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bulb {
+      animation: bulbTwinkle 3.8s ease-in-out infinite alternate;
+    }
+    .bulb.b2 { animation-delay: 0.7s; }
+    .bulb.b3 { animation-delay: 1.4s; }
+    .bulb.b4 { animation-delay: 2.1s; }
+    .bulb.b5 { animation-delay: 2.8s; }
+
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
+    /* Demo bar */
+    .demo-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(19, 13, 10, 0.72);
+      border-bottom: 1px solid rgba(223, 184, 120, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .demo-bar-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 8px rgba(244, 223, 181, 0.85);
+    }
+
+    /* Brand intro splash + FLIP fly-to-header */
+    .intro-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .intro-backdrop {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(175deg, #0d1e17 0%, #07100c 56%, #130d0a 100%);
+      transition: opacity 0.55s var(--ease-apple);
+    }
+
+    .intro-aura {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 38% at 50% 48%, rgba(223, 184, 120, 0.22) 0%, transparent 72%);
+      opacity: 0;
+      animation: introAuraIn 0.6s ease forwards;
+    }
+
+    @keyframes introAuraIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .intro-logo-stage {
+      position: relative;
+      z-index: 2;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: scale(1.22);
+      transition: transform 0.62s var(--ease-apple), opacity 0.42s ease;
+    }
+
+    .intro-logo-stage.bloom { opacity: 1; transform: scale(1.34); }
+
+    .intro-sheen {
+      position: absolute;
+      inset: -16px -24px;
+      background: linear-gradient(110deg, transparent 34%, rgba(244, 223, 181, 0.28) 50%, transparent 66%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .intro-logo-stage.bloom .intro-sheen {
+      animation: introSheen 0.75s var(--ease-apple) 0.08s forwards;
+    }
+
+    @keyframes introSheen { to { transform: translateX(120%); } }
+
+    .intro-caption {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    .intro-caption.show { opacity: 0.88; transform: translateY(0); }
+    .intro-caption.hide { opacity: 0; transform: translateY(-4px); }
+
+    #brandLogo { opacity: 0; transition: opacity 0.14s ease; }
+    body.intro-done #brandLogo { opacity: 1; }
+
+    .reveal { opacity: 0; transform: translateY(18px); }
+    body.is-ready .reveal { animation: fadeUp 0.72s var(--ease-apple) forwards; }
+    .reveal.d1 { animation-delay: 0.04s; }
+    .reveal.d2 { animation-delay: 0.12s; }
+    .reveal.d3 { animation-delay: 0.22s; }
+    .reveal.d4 { animation-delay: 0.32s; }
+    .reveal.d5 { animation-delay: 0.42s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .topbar-reveal { opacity: 0; transition: opacity 0.55s ease; }
+    body.is-ready .topbar-reveal { opacity: 1; }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+    }
+
+    .scroll-reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Topbar & Craft Emblem */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 20px 8px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon { width: 32px; height: 32px; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+
+    .brand-name {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(19, 13, 10, 0.72);
+      border: 1px solid rgba(223, 184, 120, 0.28);
+      padding: 6px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .season-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px rgba(244, 223, 181, 0.9);
+      animation: pulseDot 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    /* Hero */
+    .hero { padding: 14px 20px 8px; }
+
+    .hero-kicker {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 9vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+
+    .hero-sub {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 355px;
+    }
+
+    /* Deck Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px 4px;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .section-head .swipe-hint {
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: none;
+      font-size: 11px;
+    }
+
+    /* Infinite 3D Fan Deck + 3D Card Flip */
+    .deck-stage {
+      position: relative;
+      height: 292px;
+      margin: 6px 0 8px;
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .cert-card {
+      --drag-x: 0px;
+      --mx: 50%;
+      --my: 20%;
+      --rx: 0deg;
+      --ry: 0deg;
+
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 75%;
+      max-width: 316px;
+      height: 266px;
+      margin-left: -37.5%;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.56s var(--ease-apple), opacity 0.45s ease, filter 0.45s ease;
+    }
+
+    @media (min-width: 422px) { .cert-card { margin-left: -158px; } }
+
+    .cert-card.is-dragging { transition: none; }
+
+    .cert-card.pos-active {
+      z-index: 30;
+      opacity: 1;
+      filter: brightness(1);
+      transform: translate3d(var(--drag-x), 0, 0) scale(1) rotate(calc(var(--drag-x) * 0.02deg)) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    .cert-card.pos-left-1 {
+      z-index: 18;
+      opacity: 0.86;
+      filter: brightness(0.72);
+      transform: translate3d(calc(-31% + var(--drag-x) * 0.3), 10px, -40px) scale(0.89) rotate(-6.5deg);
+    }
+
+    .cert-card.pos-right-1 {
+      z-index: 18;
+      opacity: 0.86;
+      filter: brightness(0.72);
+      transform: translate3d(calc(31% + var(--drag-x) * 0.3), 10px, -40px) scale(0.89) rotate(6.5deg);
+    }
+
+    .cert-card.pos-outgoing { z-index: 22; }
+    .cert-card.pos-wrap { z-index: 8 !important; }
+
+    .deck-stage.is-stacked .cert-card {
+      opacity: 0 !important;
+      transform: translate3d(0, 18px, 0) scale(0.88) rotate(0deg) !important;
+      pointer-events: none;
+    }
+
+    .deck-stage.is-stacked .cert-card.pos-active {
+      opacity: 0.92 !important;
+      transform: translate3d(0, 12px, 0) scale(0.93) rotate(0deg) !important;
+    }
+
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.66s var(--ease-apple);
+      border-radius: 20px;
+    }
+
+    .cert-card.is-flipped .card-flipper { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 18px 18px 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(244, 223, 181, 0.16) 0%, transparent 56%),
+        linear-gradient(155deg, #132c22 0%, #091510 56%, #1a110d 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .cert-card.pos-active .card-face {
+      border-color: rgba(244, 223, 181, 0.44);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(223, 184, 120, 0.32), 0 0 36px rgba(223, 184, 120, 0.15);
+    }
+
+    .cert-card.pos-active.just-signed .card-face {
+      border-color: rgba(244, 223, 181, 0.88);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(244, 223, 181, 0.68), 0 0 42px rgba(223, 184, 120, 0.32);
+    }
+
+    .card-face--back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(223, 184, 120, 0.16) 0%, transparent 54%),
+        linear-gradient(155deg, #1a120e 0%, #0a1712 100%);
+    }
+
+    .card-face::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 13px;
+      border: 1px solid rgba(244, 223, 181, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sheen {
+      position: absolute;
+      inset: -45%;
+      background: linear-gradient(115deg, transparent 38%, rgba(244, 223, 181, 0.08) 47%, rgba(255, 244, 218, 0.24) 50%, rgba(244, 223, 181, 0.08) 53%, transparent 62%);
+      transform: translateX(-115%) rotate(8deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cert-card.pos-active .sheen {
+      animation: metallicSweep 5.2s var(--ease-apple) infinite;
+    }
+
+    @keyframes metallicSweep {
+      0% { transform: translateX(-115%) rotate(8deg); }
+      28%, 100% { transform: translateX(125%) rotate(8deg); }
+    }
+
+    .cert-accent-line {
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 3;
+    }
+
+    .cert-card.pos-active .cert-accent-line { opacity: 1; }
+
+    /* Roastery calibration arc watermark */
+    .card-watermark {
+      position: absolute;
+      right: -14px;
+      bottom: 24px;
+      width: 108px;
+      height: 108px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cert-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cert-tier {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cert-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cert-flip-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 223, 181, 0.25);
+      background: rgba(7, 16, 12, 0.55);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cert-card.pos-active .cert-flip-btn { opacity: 0.9; }
+
+    .cert-badge {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3.5px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f4dfb5, #c8964e);
+      color: #130d0a;
+      white-space: nowrap;
+    }
+
+    .cert-badge.outline {
+      background: rgba(244, 223, 181, 0.08);
+      border: 1px solid rgba(244, 223, 181, 0.36);
+      color: var(--gold-light);
+    }
+
+    .cert-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+
+    .cert-price {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 0.96;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .cert-old-price {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--dim);
+      text-decoration: line-through;
+    }
+
+    .cert-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+      margin-bottom: 5px;
+    }
+
+    .cert-desc {
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .cert-live-sign {
+      min-height: 19px;
+      margin-top: 6px;
+      margin-bottom: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(223, 184, 120, 0.2);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cert-live-sign.visible { opacity: 1; transform: translateY(0); }
+
+    .cert-live-sign span {
+      color: var(--gold-light);
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-right: 5px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(244, 223, 181, 0.12);
+    }
+
+    .cert-mini-brand {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 223, 181, 0.78);
+    }
+
+    .cert-state {
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color 0.25s ease;
+    }
+
+    .cert-card.pos-active .cert-state { color: var(--gold-light); }
+
+    /* Back face of card */
+    .back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .back-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--white);
+      margin-top: 4px;
+    }
+
+    .back-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    .back-list li {
+      font-size: 11.5px;
+      line-height: 1.36;
+      color: #d7ddd5;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .back-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .back-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(223, 184, 120, 0.16);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Deck controls */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 4px 16px 18px;
+    }
+
+    .deck-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(15, 29, 22, 0.76);
+      color: var(--gold-light);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .deck-nav-btn:hover { border-color: rgba(244, 223, 181, 0.48); background: rgba(22, 42, 32, 0.92); }
+    .deck-nav-btn:active { transform: scale(0.92); }
+
+    .deck-tabs { display: flex; justify-content: center; gap: 6px; margin: 0; }
+
+    .deck-tab {
+      border: 1px solid var(--border);
+      background: rgba(15, 29, 22, 0.72);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .deck-tab.active {
+      background: linear-gradient(135deg, #f4dfb5, #d9ae67);
+      color: #130d0a;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Glass Panels */
+    .panel {
+      margin: 0 20px 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .panel-title {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .panel-title::before { content: ''; width: 14px; height: 1.5px; background: var(--gold-light); }
+
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+    .field input {
+      width: 100%;
+      background: rgba(7, 15, 11, 0.88);
+      border: 1px solid rgba(223, 184, 120, 0.2);
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--white);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .field input::placeholder { color: #5b685f; }
+    .field input:focus { border-color: rgba(244, 223, 181, 0.72); box-shadow: 0 0 0 3px rgba(223, 184, 120, 0.14); }
+
+    .live-tip { font-size: 11px; color: var(--dim); margin-top: 9px; }
+
+    /* Large Clean Tariff Cards Block */
+    .tariffs-section {
+      margin: 18px 20px 16px;
+    }
+
+    .tariffs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .tariffs-head h2 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .tariffs-head span {
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .tariff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tariff-card {
+      position: relative;
+      padding: 16px 16px 15px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(19, 36, 28, 0.84) 0%, rgba(16, 13, 10, 0.88) 100%);
+      border: 1px solid rgba(223, 184, 120, 0.18);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-apple), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .tariff-card:active { transform: scale(0.99); }
+
+    .tariff-card.is-selected {
+      border-color: rgba(244, 223, 181, 0.62);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(223, 184, 120, 0.24);
+    }
+
+    .tariff-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tariff-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f4dfb5, #c8964e);
+      color: #130d0a;
+    }
+
+    .tariff-badge.best {
+      background: linear-gradient(135deg, #27644a, #174431);
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 223, 181, 0.42);
+    }
+
+    .tariff-badge.duo {
+      background: rgba(244, 223, 181, 0.1);
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 223, 181, 0.3);
+    }
+
+    .tariff-save {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    .tariff-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .tariff-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .tariff-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(223, 184, 120, 0.14);
+    }
+
+    .tariff-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tariff-price-now {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .tariff-price-old {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--dim);
+      text-decoration: line-through;
+    }
+
+    .tariff-action {
+      border: 1px solid rgba(244, 223, 181, 0.38);
+      background: rgba(244, 223, 181, 0.1);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tariff-card.is-selected .tariff-action {
+      background: linear-gradient(135deg, #f4dfb5 0%, #d4a65e 100%);
+      color: #130d0a;
+      border-color: transparent;
+    }
+
+    .tariff-action:active { transform: scale(0.96); }
+
+    /* How it works (3 steps with minimal SVG icons) */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(223, 184, 120, 0.1);
+      border: 1px solid rgba(223, 184, 120, 0.24);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-icon svg { width: 16px; height: 16px; }
+
+    .step-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 12px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer-sign {
+      text-align: center;
+      padding: 12px 20px 10px;
+      font-size: 11.5px;
+      color: var(--dim);
+      line-height: 1.65;
+    }
+
+    .footer-sign strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      margin-top: 4px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(223, 184, 120, 0.28);
+    }
+
+    /* Sticky Bottom CTA (Apple Pay Glass Bar) */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      background: linear-gradient(to top, rgba(7, 16, 12, 0.98) 65%, rgba(7, 16, 12, 0));
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .sticky-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 14px;
+      border-radius: 18px;
+      background: var(--surface-strong);
+      border: 1px solid rgba(223, 184, 120, 0.26);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+      pointer-events: all;
+    }
+
+    .cta-summary {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cta-tier-name {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cta-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 1px;
+    }
+
+    .cta-price-label {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold-light);
+      display: inline-block;
+    }
+
+    .cta-price-label.pop { animation: pricePop 0.34s var(--ease-apple); }
+    @keyframes pricePop {
+      0% { opacity: 0.4; transform: translateY(4px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cta-old-mini {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--dim);
+      text-decoration: line-through;
+    }
+
+    .cta-btn {
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #f5e1ba 0%, #d4a45a 100%);
+      color: #130d0a;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(212, 164, 90, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4.2s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 60% { left: -80%; }
+      100% { left: 140%; }
+    }
+
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bg-layer" id="bgLayer"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- Intro splash with FLIP fly-to-header -->
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+      <div class="intro-backdrop" id="introBackdrop"><div class="intro-aura"></div></div>
+      <div class="intro-logo-stage" id="introLogoStage">
+        <div class="intro-sheen"></div>
+        <div class="brand-lockup">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="#DFB878" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M18 2V5M18 31V34M2 18H5M31 18H34" stroke="#DFB878" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round"/>
+            <ellipse cx="18" cy="18" rx="6.2" ry="9" transform="rotate(-24 18 18)" stroke="#F4DFB5" stroke-width="1.35"/>
+            <path d="M14.4 10.6C16.2 14.6 19.8 21.4 21.6 25.4" stroke="#DFB878" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Coffeemetrika</span>
+            <span class="brand-sub">Roastery · УК</span>
+          </div>
+        </div>
+      </div>
+      <div class="intro-caption" id="introCaption">Подарочный сертификат</div>
+    </div>
+
+    <div class="content">
+      <div class="demo-bar topbar-reveal">
+        <span class="demo-bar-dot"></span>
+        <span>Демо-прототип для Кофеметрики</span>
+      </div>
+
+      <!-- Delicate warm string-light garland -->
+      <div class="garland-wrap topbar-reveal" aria-hidden="true">
+        <svg viewBox="0 0 440 34" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M-8 3 C75 23, 150 23, 220 7 C290 23, 365 23, 448 3" stroke="#DFB878" stroke-opacity="0.28" stroke-width="0.9"/>
+          <circle class="bulb b1" cx="56" cy="15" r="2.2" fill="#F4DFB5"/>
+          <circle class="bulb b1" cx="56" cy="15" r="6" fill="#F4DFB5" fill-opacity="0.16"/>
+          <circle class="bulb b2" cx="136" cy="18" r="2" fill="#DFB878"/>
+          <circle class="bulb b2" cx="136" cy="18" r="5.5" fill="#DFB878" fill-opacity="0.14"/>
+          <circle class="bulb b3" cx="220" cy="8" r="2.2" fill="#F4DFB5"/>
+          <circle class="bulb b3" cx="220" cy="8" r="6" fill="#F4DFB5" fill-opacity="0.16"/>
+          <circle class="bulb b4" cx="304" cy="18" r="2" fill="#DFB878"/>
+          <circle class="bulb b4" cx="304" cy="18" r="5.5" fill="#DFB878" fill-opacity="0.14"/>
+          <circle class="bulb b5" cx="384" cy="15" r="2.2" fill="#F4DFB5"/>
+          <circle class="bulb b5" cx="384" cy="15" r="6" fill="#F4DFB5" fill-opacity="0.16"/>
+        </svg>
+      </div>
+
+      <div class="topbar">
+        <div class="brand-lockup" id="brandLogo">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="#DFB878" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M18 2V5M18 31V34M2 18H5M31 18H34" stroke="#DFB878" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round"/>
+            <ellipse cx="18" cy="18" rx="6.2" ry="9" transform="rotate(-24 18 18)" stroke="#F4DFB5" stroke-width="1.35"/>
+            <path d="M14.4 10.6C16.2 14.6 19.8 21.4 21.6 25.4" stroke="#DFB878" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Coffeemetrika</span>
+            <span class="brand-sub">Roastery · УК</span>
+          </div>
+        </div>
+        <div class="season-pill topbar-reveal">
+          <span class="season-dot"></span>
+          Новогодняя цена до 31 декабря
+        </div>
+      </div>
+
+      <section class="hero reveal d1">
+        <div class="hero-kicker">Кофейня-ростерия · Усть-Каменогорск</div>
+        <h1>Подари <em>кофе</em> на Новый год</h1>
+        <p class="hero-sub">Именной электронный сертификат придёт в WhatsApp за минуту — его удобно переслать близким, друзьям или коллегам.</p>
+      </section>
+
+      <div class="section-head reveal d2">
+        <span>Карта сертификата</span>
+        <span class="swipe-hint">Смахните ← → или нажмите ↻</span>
+      </div>
+
+      <div class="deck-stage reveal d3 is-stacked" id="deck">
+        <!-- 0: Кофе на неделю (ХИТ, active center by default) -->
+        <div class="cert-card pos-active" data-index="0" data-name="Кофе на неделю" data-price="6 900 ₸" data-old="8 400 ₸" data-aura-primary="rgba(223, 184, 120, 0.22)" data-aura-secondary="rgba(26, 86, 62, 0.34)">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="cert-accent-line"></div>
+              <div class="sheen"></div>
+              <svg class="card-watermark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="#F4DFB5" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="50" cy="50" r="30" stroke="#F4DFB5" stroke-width="0.9"/>
+                <path d="M50 6V16M50 84V94M6 50H16M84 50H94" stroke="#F4DFB5" stroke-width="1"/>
+              </svg>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">01 · Абонемент</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">Хит</span>
+                    </span>
+                  </div>
+                  <div class="cert-price-row">
+                    <div class="cert-price">6 900 ₸</div>
+                    <div class="cert-old-price">8 400 ₸</div>
+                  </div>
+                  <div class="cert-meta">Кофе на неделю</div>
+                  <p class="cert-desc">7 любых напитков, по одному в день — классика, авторские позиции или бабл-кофе собственной обжарки.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">Coffeemetrika · Roastery</span>
+                    <span class="cert-state">✓ Выбран</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>Абонемент № CM-2027-07</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Кофе на неделю</div>
+                  <ul class="back-list">
+                    <li>7 любых напитков из всего меню, по одному в день</li>
+                    <li>Свежее зерно собственной обжарки</li>
+                    <li>Предъявляете электронный сертификат бариста на кассе</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>ул. Крылова, 37</span>
+                  <span>07:00–21:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1: Кофе на месяц (ВЫГОДНЕЕ ВСЕГО, right peek) -->
+        <div class="cert-card pos-right-1" data-index="1" data-name="Кофе на месяц" data-price="24 900 ₸" data-old="33 000 ₸" data-aura-primary="rgba(244, 223, 181, 0.24)" data-aura-secondary="rgba(16, 72, 50, 0.42)">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="cert-accent-line"></div>
+              <div class="sheen"></div>
+              <svg class="card-watermark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="#F4DFB5" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="50" cy="50" r="30" stroke="#F4DFB5" stroke-width="0.9"/>
+                <path d="M50 6V16M50 84V94M6 50H16M84 50H94" stroke="#F4DFB5" stroke-width="1"/>
+              </svg>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">02 · Месячный запас</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge outline">Выгоднее всего</span>
+                    </span>
+                  </div>
+                  <div class="cert-price-row">
+                    <div class="cert-price">24 900 ₸</div>
+                    <div class="cert-old-price">33 000 ₸</div>
+                  </div>
+                  <div class="cert-meta">Кофе на месяц</div>
+                  <p class="cert-desc">30 напитков на любой вкус. Экономия 8 100 ₸ — лучший подарок кофеману или близкому человеку.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">Coffeemetrika · Roastery</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>Абонемент № CM-2027-30</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Кофе на месяц</div>
+                  <ul class="back-list">
+                    <li>30 любых напитков на выбор: классика, авторские, сезонные</li>
+                    <li>Максимальная выгода — экономия 8 100 ₸</li>
+                    <li>Именной сертификат с защитой от повторов по номеру</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>ул. Крылова, 37</span>
+                  <span>07:00–21:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Кофе и десерт на двоих (ДЛЯ ДВОИХ, left peek) -->
+        <div class="cert-card pos-left-1" data-index="2" data-name="Кофе и десерт на двоих" data-price="7 500 ₸" data-old="9 000 ₸" data-aura-primary="rgba(210, 152, 92, 0.22)" data-aura-secondary="rgba(34, 62, 48, 0.34)">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="cert-accent-line"></div>
+              <div class="sheen"></div>
+              <svg class="card-watermark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="#F4DFB5" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="50" cy="50" r="30" stroke="#F4DFB5" stroke-width="0.9"/>
+                <path d="M50 6V16M50 84V94M6 50H16M84 50H94" stroke="#F4DFB5" stroke-width="1"/>
+              </svg>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">03 · Тёплая встреча</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge outline">Для двоих</span>
+                    </span>
+                  </div>
+                  <div class="cert-price-row">
+                    <div class="cert-price">7 500 ₸</div>
+                    <div class="cert-old-price">9 000 ₸</div>
+                  </div>
+                  <div class="cert-meta">Кофе и десерт на двоих</div>
+                  <p class="cert-desc">Два любых напитка и два свежих десерта с витрины. Готовый повод встретиться в уютной ростерии.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">Coffeemetrika · Roastery</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>Абонемент № CM-2027-02</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Кофе и десерт на двоих</div>
+                  <ul class="back-list">
+                    <li>2 любых напитка (классика или авторский кофе)</li>
+                    <li>2 свежих десерта с витрины на выбор</li>
+                    <li>Уютные столики в центре Усть-Каменогорска</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>ул. Крылова, 37</span>
+                  <span>07:00–21:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-controls reveal d3">
+        <button class="deck-nav-btn" id="prevCard" aria-label="Предыдущий сертификат" type="button">‹</button>
+        <div class="deck-tabs" id="deckTabs">
+          <button class="deck-tab active" data-index="0">6 900 ₸</button>
+          <button class="deck-tab" data-index="1">24 900 ₸</button>
+          <button class="deck-tab" data-index="2">7 500 ₸</button>
+        </div>
+        <button class="deck-nav-btn" id="nextCard" aria-label="Следующий сертификат" type="button">›</button>
+      </div>
+
+      <!-- Live Personalization -->
+      <div class="panel scroll-reveal">
+        <div class="panel-title">Подписать сертификат</div>
+        <div class="field">
+          <label for="recipient">Кому дарите:</label>
+          <input type="text" id="recipient" placeholder="Например: Алине / Коллеге / Маме" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sender">От кого? (необязательно)</label>
+          <input type="text" id="sender" placeholder="Ваше имя" maxlength="32" autocomplete="off">
+        </div>
+        <div class="live-tip">Имя сразу появится на сертификате выше ↑</div>
+      </div>
+
+      <!-- 3 Large Clean Tariff Cards -->
+      <section class="tariffs-section scroll-reveal" aria-label="Тарифы кофейных абонементов">
+        <div class="tariffs-head">
+          <h2>Выберите абонемент</h2>
+          <span>До 31 декабря</span>
+        </div>
+
+        <div class="tariff-list">
+          <article class="tariff-card is-selected" data-tariff="0">
+            <div class="tariff-top">
+              <span class="tariff-badge">Хит</span>
+              <span class="tariff-save">Выгода 1 500 ₸</span>
+            </div>
+            <h3 class="tariff-name">Кофе на неделю</h3>
+            <p class="tariff-desc">7 любых напитков, по одному в день — классика, авторский или бабл-кофе.</p>
+            <div class="tariff-bottom">
+              <div class="tariff-prices">
+                <span class="tariff-price-now">6 900 ₸</span>
+                <span class="tariff-price-old">8 400 ₸</span>
+              </div>
+              <button type="button" class="tariff-action" data-order="0">Подарить</button>
+            </div>
+          </article>
+
+          <article class="tariff-card" data-tariff="1">
+            <div class="tariff-top">
+              <span class="tariff-badge best">Выгоднее всего</span>
+              <span class="tariff-save">Выгода 8 100 ₸</span>
+            </div>
+            <h3 class="tariff-name">Кофе на месяц</h3>
+            <p class="tariff-desc">30 напитков на любой вкус — целый месяц свежеобжаренного кофе с утра и днём.</p>
+            <div class="tariff-bottom">
+              <div class="tariff-prices">
+                <span class="tariff-price-now">24 900 ₸</span>
+                <span class="tariff-price-old">33 000 ₸</span>
+              </div>
+              <button type="button" class="tariff-action" data-order="1">Подарить</button>
+            </div>
+          </article>
+
+          <article class="tariff-card" data-tariff="2">
+            <div class="tariff-top">
+              <span class="tariff-badge duo">Для двоих</span>
+              <span class="tariff-save">Выгода 1 500 ₸</span>
+            </div>
+            <h3 class="tariff-name">Кофе и десерт на двоих</h3>
+            <p class="tariff-desc">Два любых напитка и два свежих десерта с витрины для тёплой встречи.</p>
+            <div class="tariff-bottom">
+              <div class="tariff-prices">
+                <span class="tariff-price-now">7 500 ₸</span>
+                <span class="tariff-price-old">9 000 ₸</span>
+              </div>
+              <button type="button" class="tariff-action" data-order="2">Подарить</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <div class="panel scroll-reveal">
+        <div class="panel-title">Как это работает</div>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="M7 10h6M7 14h4"/>
+              </svg>
+            </div>
+            <div class="step-text">
+              <strong>1. Выбираете пакет и пишете имя</strong>
+              <span>Отмечаете нужный абонемент и подписываете сертификат для получателя.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/>
+              </svg>
+            </div>
+            <div class="step-text">
+              <strong>2. Оплачиваете переводом на Kaspi в WhatsApp</strong>
+              <span>Кнопка переносит вас сразу в чат кофейни с готовым текстом заказа.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.2 6.8 19l1-5.8-4.3-4.1 5.9-.8L12 3Z"/>
+              </svg>
+            </div>
+            <div class="step-text">
+              <strong>3. Через минуту получаете сертификат</strong>
+              <span>Готовый именной сертификат с уникальным номером — удобно переслать в мессенджере.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-sign scroll-reveal">
+        <div><strong>Кофеметрика</strong> · Кофейня-ростерия</div>
+        <div>Усть-Каменогорск, ул. Крылова, 37 · 07:00–21:00</div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/coffeemetrika/" target="_blank" rel="noopener noreferrer">@coffeemetrika</a>
+          <a href="https://wa.me/77008082025" target="_blank" rel="noopener noreferrer">WhatsApp: +7 700 808-20-25</a>
+        </div>
+      </footer>
+    </div>
+
+    <div class="sticky-cta">
+      <div class="sticky-inner">
+        <div class="cta-summary">
+          <span class="cta-tier-name" id="ctaTierName">Кофе на неделю</span>
+          <div class="cta-price-row">
+            <span class="cta-price-label" id="ctaPrice">6 900 ₸</span>
+            <span class="cta-old-mini" id="ctaOldPrice">8 400 ₸</span>
+          </div>
+        </div>
+        <button class="cta-btn" id="buyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.02c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.16.11-1.88-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.4-5.21-4.61-.15-.21-1.24-1.65-1.24-3.15s.78-2.24 1.06-2.54c.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.61.87 2.11.94 2.27.08.15.13.33.03.53-.1.21-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.41-.25.69-.15.28.1 1.77.84 2.08.99.3.15.51.23.58.35.08.13.08.74-.16 1.42Z"/>
+          </svg>
+          <span>Оформить</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const cards = Array.from(document.querySelectorAll('.cert-card'));
+    const tabs = Array.from(document.querySelectorAll('.deck-tab'));
+    const tariffCards = Array.from(document.querySelectorAll('.tariff-card'));
+    const orderBtns = Array.from(document.querySelectorAll('[data-order]'));
+    const prevBtn = document.getElementById('prevCard');
+    const nextBtn = document.getElementById('nextCard');
+    const buyBtn = document.getElementById('buyBtn');
+    const ctaTierName = document.getElementById('ctaTierName');
+    const ctaPrice = document.getElementById('ctaPrice');
+    const ctaOldPrice = document.getElementById('ctaOldPrice');
+    const recipientInput = document.getElementById('recipient');
+    const senderInput = document.getElementById('sender');
+    const liveSigns = Array.from(document.querySelectorAll('.cert-live-sign'));
+
+    const n = cards.length;
+    let activeIndex = 0;
+    let currentDiffs = cards.map((_, i) => {
+      let d = (i - activeIndex + n) % n;
+      return d === 2 ? -1 : d;
+    });
+    let wrapTimer = null;
+    let signGlowTimer = null;
+
+    function applyDeckPositions(index, userInitiated = false) {
+      const normalized = ((index % n) + n) % n;
+      const prevDiffs = currentDiffs.slice();
+      activeIndex = normalized;
+
+      clearTimeout(wrapTimer);
+      currentDiffs = cards.map((card, i) => {
+        card.classList.remove('pos-active', 'pos-left-1', 'pos-right-1', 'pos-wrap', 'pos-outgoing');
+        let diff = (i - normalized + n) % n;
+        if (diff === 2) diff = -1;
+
+        if (diff === 0) {
+          card.classList.add('pos-active');
+        } else {
+          card.classList.remove('is-flipped');
+          if (diff === -1) card.classList.add('pos-left-1');
+          else if (diff === 1) card.classList.add('pos-right-1');
+        }
+
+        if (prevDiffs[i] === 0 && diff !== 0) card.classList.add('pos-outgoing');
+        if (Math.abs(diff - prevDiffs[i]) === 2) card.classList.add('pos-wrap');
+
+        card.querySelector('.cert-state').textContent = diff === 0 ? '✓ Выбран · ↻ оборот' : 'Выбрать';
+        return diff;
+      });
+
+      wrapTimer = setTimeout(() => {
+        cards.forEach((c) => c.classList.remove('pos-wrap', 'pos-outgoing'));
+      }, 540);
+
+      tabs.forEach((tab, i) => tab.classList.toggle('active', i === normalized));
+      tariffCards.forEach((tc, i) => tc.classList.toggle('is-selected', i === normalized));
+
+      const activeCard = cards[normalized];
+      document.documentElement.style.setProperty('--aura-primary', activeCard.dataset.auraPrimary);
+      document.documentElement.style.setProperty('--aura-secondary', activeCard.dataset.auraSecondary);
+
+      ctaTierName.textContent = activeCard.dataset.name;
+      ctaPrice.textContent = activeCard.dataset.price;
+      ctaOldPrice.textContent = activeCard.dataset.old;
+      ctaPrice.classList.remove('pop');
+      void ctaPrice.offsetWidth;
+      ctaPrice.classList.add('pop');
+
+      if (userInitiated && navigator.vibrate) {
+        try { navigator.vibrate(8); } catch (e) {}
+      }
+    }
+
+    function stepDeck(delta) {
+      applyDeckPositions(activeIndex + delta, true);
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (card.dataset.justDragged === '1') {
+          card.dataset.justDragged = '0';
+          return;
+        }
+        if (idx !== activeIndex) {
+          applyDeckPositions(idx, true);
+        } else {
+          card.classList.toggle('is-flipped');
+          if (navigator.vibrate) {
+            try { navigator.vibrate(6); } catch (e) {}
+          }
+        }
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        if (idx !== activeIndex) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        card.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '20%');
+      });
+    });
+
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => applyDeckPositions(idx, true)));
+    prevBtn.addEventListener('click', () => stepDeck(-1));
+    nextBtn.addEventListener('click', () => stepDeck(1));
+
+    tariffCards.forEach((tc, idx) => {
+      tc.addEventListener('click', () => applyDeckPositions(idx, true));
+    });
+
+    function openWhatsAppOrder(idx) {
+      const card = cards[idx];
+      const name = card.dataset.name;
+      const price = card.dataset.price;
+      const to = recipientInput.value.trim();
+      const from = senderInput.value.trim();
+      let msg = `Здравствуйте! Хочу оформить новогодний сертификат Кофеметрики «${name}» за ${price}.`;
+      if (to) msg += ` Кому: ${to}.`;
+      if (from) msg += ` От кого: ${from}.`;
+      window.open(`https://wa.me/77008082025?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    orderBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.order);
+        applyDeckPositions(idx, true);
+        openWhatsAppOrder(idx);
+      });
+    });
+
+    buyBtn.addEventListener('click', () => openWhatsAppOrder(activeIndex));
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') stepDeck(-1);
+      else if (e.key === 'ArrowRight') stepDeck(1);
+    });
+
+    let touchStartX = 0, touchStartY = 0, dragX = 0, isDragging = false;
+    deck.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+      dragX = 0;
+      isDragging = true;
+    }, { passive: true });
+
+    deck.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        dragX = dx;
+        const clamped = Math.max(-38, Math.min(38, dx * 0.36));
+        cards[activeIndex].classList.add('is-dragging');
+        cards[activeIndex].style.setProperty('--drag-x', `${clamped.toFixed(1)}px`);
+      }
+    }, { passive: true });
+
+    deck.addEventListener('touchend', (e) => {
+      isDragging = false;
+      cards.forEach((c) => {
+        c.classList.remove('is-dragging');
+        c.style.setProperty('--drag-x', '0px');
+      });
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 12) {
+        cards.forEach((c) => { c.dataset.justDragged = '1'; });
+        setTimeout(() => cards.forEach((c) => { c.dataset.justDragged = '0'; }), 80);
+      }
+      if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
+        stepDeck(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      const active = cards[activeIndex];
+      if (!active || active.classList.contains('is-dragging')) return;
+      active.style.setProperty('--ry', `${Math.max(-7, Math.min(7, e.gamma * 0.25)).toFixed(2)}deg`);
+      active.style.setProperty('--rx', `${Math.max(-5, Math.min(5, (e.beta - 45) * 0.15)).toFixed(2)}deg`);
+      active.style.setProperty('--mx', `${Math.max(10, Math.min(90, 50 + e.gamma * 1.4)).toFixed(1)}%`);
+      active.style.setProperty('--my', `${Math.max(10, Math.min(90, 35 + (e.beta - 45) * 0.8)).toFixed(1)}%`);
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function updateLiveSign() {
+      const to = recipientInput.value.trim();
+      const from = senderInput.value.trim();
+      let html = '';
+      if (to && from) html = `<span>Кому:</span>${escapeHtml(to)} &nbsp;·&nbsp; <span>От:</span>${escapeHtml(from)}`;
+      else if (to) html = `<span>Кому:</span>${escapeHtml(to)}`;
+      else if (from) html = `<span>От:</span>${escapeHtml(from)}`;
+      liveSigns.forEach((el) => { el.innerHTML = html; el.classList.toggle('visible', Boolean(html)); });
+
+      const activeCard = cards[activeIndex];
+      if (activeCard && html) {
+        activeCard.classList.add('just-signed');
+        clearTimeout(signGlowTimer);
+        signGlowTimer = setTimeout(() => activeCard.classList.remove('just-signed'), 600);
+      }
+    }
+
+    recipientInput.addEventListener('input', updateLiveSign);
+    senderInput.addEventListener('input', updateLiveSign);
+
+    // Subtle floating sparks with visibilitychange pause
+    (function initParticles() {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, pts = [], rafId = null;
+
+      function resize() {
+        W = canvas.width = Math.min(window.innerWidth, 440);
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 24; i++) {
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -Math.random() * 0.2 - 0.05,
+          gold: Math.random() < 0.7,
+          a: Math.random() * 0.45 + 0.12
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pts) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? `rgba(244, 223, 181, ${p.a})` : `rgba(215, 229, 220, ${p.a * 0.5})`;
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(drawParticles);
+      }
+
+      drawParticles();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          drawParticles();
+        }
+      });
+    })();
+
+    // Intro splash + FLIP fly-to-header + fan deck deal-out + scroll reveal
+    (function initExperience() {
+      const overlay = document.getElementById('introOverlay');
+      const backdrop = document.getElementById('introBackdrop');
+      const stage = document.getElementById('introLogoStage');
+      const caption = document.getElementById('introCaption');
+      const brandLogo = document.getElementById('brandLogo');
+      const scrollItems = Array.from(document.querySelectorAll('.scroll-reveal'));
+
+      function showScrollItems() {
+        if (!('IntersectionObserver' in window)) {
+          scrollItems.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        scrollItems.forEach((el) => io.observe(el));
+        setTimeout(() => scrollItems.forEach((el) => el.classList.add('in-view')), 1600);
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (overlay) overlay.style.display = 'none';
+        document.body.classList.add('is-ready', 'intro-done');
+        deck.classList.remove('is-stacked');
+        scrollItems.forEach((el) => el.classList.add('in-view'));
+        return;
+      }
+
+      const readyGate = Promise.race([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        new Promise((r) => setTimeout(r, 220))
+      ]);
+
+      readyGate.then(() => {
+        requestAnimationFrame(() => {
+          stage.classList.add('bloom');
+          caption.classList.add('show');
+        });
+
+        setTimeout(() => {
+          const fromRect = stage.getBoundingClientRect();
+          const toRect = brandLogo.getBoundingClientRect();
+          const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+          const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+
+          overlay.style.pointerEvents = 'none';
+          caption.classList.add('hide');
+          backdrop.style.opacity = '0';
+          stage.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1)`;
+        }, 480);
+
+        setTimeout(() => {
+          document.body.classList.add('is-ready');
+          deck.classList.remove('is-stacked');
+          showScrollItems();
+        }, 620);
+
+        setTimeout(() => {
+          document.body.classList.add('intro-done');
+          overlay.style.opacity = '0';
+          overlay.style.transition = 'opacity 0.14s ease';
+          setTimeout(() => { overlay.style.display = 'none'; }, 150);
+        }, 1120);
+      });
+    })();
+  </script>
+</body>
+</html>
