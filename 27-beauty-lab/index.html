@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FCF9F7">
+  <title>TWENTY SEVEN beauty lab — Подарочные сертификаты · Усть-Каменогорск</title>
+  <meta name="description" content="Именные электронные подарочные сертификаты студии красоты TWENTY SEVEN beauty lab, г. Усть-Каменогорск, Набережная Славского, 64/1.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F7;
+      --surface: rgba(255, 255, 255, 0.86);
+      --blush: #FDF4F8;
+      --rose: #F9C6DF;
+      --rose-deep: #E67BAE;
+      --emerald: #0F3A2F;
+      --emerald-dark: #08231C;
+      --gold: #D4AF6A;
+      --gold-soft: #E8CF9B;
+      --ink: #1E1A1D;
+      --muted: #6A5E64;
+      --dim: #9C8F96;
+      --border: rgba(30, 26, 29, 0.10);
+      --border-rose: rgba(230, 123, 174, 0.28);
+      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #EFE7E4;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      background: var(--bg);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 116px);
+      box-shadow: 0 0 90px rgba(30, 26, 29, 0.14);
+      overflow-x: hidden;
+    }
+
+    /* Editorial silk background layer */
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(85% 42% at 88% 4%, rgba(249, 198, 223, 0.56) 0%, transparent 64%),
+        radial-gradient(65% 36% at 10% 34%, rgba(212, 175, 106, 0.13) 0%, transparent 66%),
+        radial-gradient(75% 40% at 85% 86%, rgba(15, 58, 47, 0.06) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content { position: relative; z-index: 2; }
+
+    /* Thin demo banner */
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(253, 244, 248, 0.86);
+      border-bottom: 1px solid var(--border-rose);
+      backdrop-filter: blur(8px);
+    }
+
+    .demo-bar-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--rose-deep);
+    }
+
+    /* Cinematic Intro Splash + FLIP fly-to-header */
+    .intro-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .intro-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(66% 42% at 50% 46%, rgba(249, 198, 223, 0.62) 0%, transparent 72%),
+        radial-gradient(50% 35% at 50% 58%, rgba(212, 175, 106, 0.16) 0%, transparent 72%);
+      transition: opacity 0.52s var(--ease-luxe);
+    }
+
+    .intro-logo-stage {
+      position: relative;
+      z-index: 2;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: scale(1.24);
+      transition: transform 0.6s var(--ease-luxe), opacity 0.42s ease;
+    }
+
+    .intro-logo-stage.bloom { opacity: 1; transform: scale(1.38); }
+
+    .intro-sheen {
+      position: absolute;
+      inset: -16px -26px;
+      background: linear-gradient(110deg, transparent 34%, rgba(212, 175, 106, 0.24) 50%, transparent 66%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .intro-logo-stage.bloom .intro-sheen {
+      animation: introSheen 0.72s var(--ease-luxe) 0.08s forwards;
+    }
+
+    @keyframes introSheen { to { transform: translateX(120%); } }
+
+    .intro-caption {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+
+    .intro-caption.show { opacity: 0.82; transform: translateY(0); }
+    .intro-caption.hide { opacity: 0; transform: translateY(-4px); }
+
+    #brandLogo { opacity: 0; transition: opacity 0.14s ease; }
+    body.intro-done #brandLogo { opacity: 1; }
+
+    .reveal { opacity: 0; transform: translateY(15px); }
+    body.is-ready .reveal { animation: fadeUp 0.68s var(--ease-luxe) forwards; }
+    .reveal.d1 { animation-delay: 0.04s; }
+    .reveal.d2 { animation-delay: 0.12s; }
+    .reveal.d3 { animation-delay: 0.22s; }
+    .reveal.d4 { animation-delay: 0.32s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .topbar-reveal { opacity: 0; transition: opacity 0.52s ease; }
+    body.is-ready .topbar-reveal { opacity: 1; }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-luxe), transform 0.6s var(--ease-luxe);
+    }
+    .scroll-reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Topbar & Official 27 Logo */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px 4px;
+    }
+
+    .brand-logo-svg {
+      display: block;
+      width: 146px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .intro-logo-stage .brand-logo-svg {
+      width: 174px;
+    }
+
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(15, 58, 47, 0.16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .award-star {
+      width: 10px;
+      height: 10px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero { padding: 10px 20px 6px; }
+
+    .hero-kicker {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 8.8vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 9px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--emerald);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 6px;
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      line-height: 1.54;
+      color: var(--muted);
+      max-width: 356px;
+    }
+
+    /* Deck Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px 2px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-head .swipe-hint {
+      color: var(--emerald);
+      letter-spacing: 0.01em;
+      text-transform: none;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    /* Infinite 6-Card 3D Fan Deck + 3D Card Flip */
+    .deck-stage {
+      position: relative;
+      height: 300px;
+      margin: 6px 0 8px;
+      perspective: 1280px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .cert-card {
+      --drag-x: 0px;
+      --mx: 50%;
+      --my: 20%;
+      --rx: 0deg;
+      --ry: 0deg;
+
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 76%;
+      max-width: 322px;
+      height: 274px;
+      margin-left: -38%;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.56s var(--ease-luxe), opacity 0.44s ease, filter 0.44s ease;
+    }
+
+    @media (min-width: 424px) { .cert-card { margin-left: -161px; } }
+
+    .cert-card.is-dragging { transition: none; }
+
+    .cert-card.pos-active {
+      z-index: 30;
+      opacity: 1;
+      filter: brightness(1);
+      transform: translate3d(var(--drag-x), 0, 0) scale(1) rotate(calc(var(--drag-x) * 0.02deg)) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    .cert-card.pos-left-1 {
+      z-index: 20;
+      opacity: 0.92;
+      filter: brightness(0.94);
+      transform: translate3d(calc(-29% + var(--drag-x) * 0.3), 10px, -42px) scale(0.89) rotate(-6deg);
+    }
+
+    .cert-card.pos-right-1 {
+      z-index: 20;
+      opacity: 0.92;
+      filter: brightness(0.94);
+      transform: translate3d(calc(29% + var(--drag-x) * 0.3), 10px, -42px) scale(0.89) rotate(6deg);
+    }
+
+    .cert-card.pos-left-2 {
+      z-index: 12;
+      opacity: 0.48;
+      filter: brightness(0.88);
+      transform: translate3d(-44%, 20px, -90px) scale(0.79) rotate(-10.5deg);
+    }
+
+    .cert-card.pos-right-2 {
+      z-index: 12;
+      opacity: 0.48;
+      filter: brightness(0.88);
+      transform: translate3d(44%, 20px, -90px) scale(0.79) rotate(10.5deg);
+    }
+
+    .cert-card.pos-back {
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 24px, -130px) scale(0.74) rotate(0deg);
+    }
+
+    .cert-card.pos-outgoing { z-index: 24; }
+    .cert-card.pos-wrap { z-index: 4 !important; }
+
+    .deck-stage.is-stacked .cert-card {
+      opacity: 0 !important;
+      transform: translate3d(0, 18px, 0) scale(0.88) rotate(0deg) !important;
+      pointer-events: none;
+    }
+
+    .deck-stage.is-stacked .cert-card.pos-active {
+      opacity: 0.94 !important;
+      transform: translate3d(0, 12px, 0) scale(0.93) rotate(0deg) !important;
+    }
+
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.66s var(--ease-luxe);
+      border-radius: 22px;
+    }
+
+    .cert-card.is-flipped .card-flipper { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 18px 18px 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .card-face--back { transform: rotateY(180deg); }
+
+    /* Inner editorial frame */
+    .card-face::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle "27" decorative watermark inside every card */
+    .card-wm {
+      position: absolute;
+      right: 12px;
+      bottom: 24px;
+      font-family: var(--font-serif);
+      font-size: 112px;
+      font-weight: 400;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    /* Theme 0: Silk Blush Pearl (Manicure/Pedicure) */
+    .cert-card--blush .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(255, 255, 255, 0.72) 0%, transparent 58%),
+        linear-gradient(150deg, #FFF7FB 0%, #F7D3E5 100%);
+      border: 1px solid rgba(230, 123, 174, 0.42);
+      box-shadow: 0 20px 44px rgba(173, 86, 129, 0.18);
+      color: var(--ink);
+    }
+    .cert-card--blush .card-face::after { border-color: rgba(230, 123, 174, 0.25); }
+    .cert-card--blush .card-wm { color: rgba(230, 123, 174, 0.16); }
+
+    /* Theme 1: Warm Champagne Silk (Brows & Lashes) */
+    .cert-card--champagne .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(255, 255, 255, 0.72) 0%, transparent 58%),
+        linear-gradient(150deg, #FDF9F1 0%, #EFE1C8 100%);
+      border: 1px solid rgba(212, 175, 106, 0.48);
+      box-shadow: 0 20px 44px rgba(130, 102, 52, 0.16);
+      color: var(--ink);
+    }
+    .cert-card--champagne .card-face::after { border-color: rgba(212, 175, 106, 0.30); }
+    .cert-card--champagne .card-wm { color: rgba(212, 175, 106, 0.17); }
+
+    /* Theme 2: Deep Velvet Plum-Rose (HIT Complex) */
+    .cert-card--plum .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(249, 198, 223, 0.16) 0%, transparent 56%),
+        linear-gradient(150deg, #431F31 0%, #230F19 100%);
+      border: 1px solid rgba(249, 198, 223, 0.26);
+      box-shadow: 0 22px 48px rgba(35, 15, 25, 0.38);
+      color: #FDF7FA;
+    }
+    .cert-card--plum .card-wm { color: rgba(249, 198, 223, 0.08); }
+
+    /* Theme 3: Charcoal Couture (Makeup & Evening Look) */
+    .cert-card--charcoal .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(212, 175, 106, 0.16) 0%, transparent 56%),
+        linear-gradient(150deg, #2B2428 0%, #151214 100%);
+      border: 1px solid rgba(212, 175, 106, 0.28);
+      box-shadow: 0 22px 48px rgba(21, 18, 20, 0.40);
+      color: #FCF9F7;
+    }
+    .cert-card--charcoal .card-wm { color: rgba(212, 175, 106, 0.09); }
+
+    /* Theme 4: Satin Powder Rose (Hair Reconstruction) */
+    .cert-card--satin .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(255, 255, 255, 0.55) 0%, transparent 58%),
+        linear-gradient(150deg, #FBE4F0 0%, #EAB5D1 100%);
+      border: 1px solid rgba(196, 94, 146, 0.34);
+      box-shadow: 0 20px 44px rgba(154, 72, 114, 0.20);
+      color: var(--ink);
+    }
+    .cert-card--satin .card-face::after { border-color: rgba(30, 26, 29, 0.12); }
+    .cert-card--satin .card-wm { color: rgba(255, 255, 255, 0.28); }
+
+    /* Theme 5: Signature Velvet Emerald & Gold (VIP Deposit) */
+    .cert-card--emerald .card-face {
+      background:
+        radial-gradient(120% 90% at var(--mx) var(--my), rgba(212, 175, 106, 0.22) 0%, transparent 56%),
+        linear-gradient(150deg, #14493B 0%, #08231C 100%);
+      border: 1.5px solid rgba(212, 175, 106, 0.52);
+      box-shadow: 0 24px 52px rgba(8, 35, 28, 0.44);
+      color: #FCF9F7;
+    }
+    .cert-card--emerald .card-face::after { border-color: rgba(212, 175, 106, 0.28); }
+    .cert-card--emerald .card-wm { color: rgba(212, 175, 106, 0.11); }
+
+    .cert-card.pos-active.just-signed .card-face {
+      box-shadow: 0 24px 52px rgba(15, 58, 47, 0.32), 0 0 0 2px rgba(212, 175, 106, 0.72);
+    }
+
+    .sheen {
+      position: absolute;
+      inset: -45%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.08) 47%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.08) 53%, transparent 62%);
+      transform: translateX(-115%) rotate(8deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cert-card.pos-active .sheen {
+      animation: metallicSweep 5.4s var(--ease-luxe) infinite;
+    }
+
+    @keyframes metallicSweep {
+      0% { transform: translateX(-115%) rotate(8deg); }
+      28%, 100% { transform: translateX(125%) rotate(8deg); }
+    }
+
+    .cert-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cert-tier {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .cert-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cert-flip-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cert-card.pos-active .cert-flip-btn { opacity: 0.72; }
+
+    .cert-badge {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .is-light-card .cert-badge {
+      background: var(--ink);
+      color: #FCF9F7;
+    }
+
+    .is-dark-card .cert-badge {
+      background: var(--gold);
+      color: #161315;
+    }
+
+    .cert-card--plum .cert-badge {
+      background: var(--rose);
+      color: #2A121E;
+    }
+
+    .cert-price {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .cert-card--emerald .cert-price { color: var(--gold-soft); }
+
+    .cert-meta {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 5px;
+    }
+
+    .is-light-card .cert-meta { color: var(--emerald); }
+    .is-dark-card .cert-meta { color: var(--rose); }
+    .cert-card--emerald .cert-meta { color: #FFFFFF; }
+
+    .cert-desc {
+      font-size: 11.2px;
+      line-height: 1.44;
+      opacity: 0.84;
+    }
+
+    .cert-live-sign {
+      min-height: 22px;
+      margin-top: 6px;
+      margin-bottom: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed currentColor;
+      border-top-color: rgba(128, 110, 120, 0.30);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.1;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cert-live-sign.visible { opacity: 1; transform: translateY(0); }
+
+    .cert-live-sign span {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-right: 4px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(128, 110, 120, 0.22);
+    }
+
+    .cert-mini-brand {
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.86;
+    }
+
+    .cert-state {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .cert-card.pos-active .cert-state { opacity: 1; }
+
+    /* Card Back Face */
+    .back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .back-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .back-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    .back-list li {
+      font-size: 11.2px;
+      line-height: 1.38;
+      opacity: 0.9;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .back-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .back-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(128, 110, 120, 0.22);
+      font-size: 9.5px;
+      opacity: 0.8;
+    }
+
+    /* 6 Category Tabs below deck (3x2 clean grid, zero duplication) */
+    .deck-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin: 4px 18px 18px;
+    }
+
+    .deck-tab {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.24s var(--ease-luxe);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      line-height: 1.2;
+    }
+
+    .deck-tab .tab-price {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .deck-tab.active {
+      background: var(--emerald);
+      color: #FCF9F7;
+      border-color: var(--emerald);
+      box-shadow: 0 8px 20px rgba(15, 58, 47, 0.24);
+    }
+
+    .deck-tab.active .tab-price {
+      color: var(--gold-soft);
+    }
+
+    /* Editorial Panels */
+    .panel {
+      margin: 0 18px 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(30, 26, 29, 0.05);
+    }
+
+    .panel-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title::before {
+      content: '';
+      width: 14px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+    .field input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 29, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.22s, box-shadow 0.22s;
+    }
+
+    .field input::placeholder { color: var(--dim); }
+    .field input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 58, 47, 0.10);
+    }
+
+    .live-tip { font-size: 11px; color: var(--muted); margin-top: 9px; }
+
+    /* How It Works */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--blush);
+      border: 1px solid var(--border-rose);
+      color: var(--emerald);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer-sign {
+      text-align: center;
+      padding: 10px 20px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .footer-sign strong {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      margin-top: 5px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(15, 58, 47, 0.28);
+    }
+
+    /* Sticky Bottom Single CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 18px);
+      background: linear-gradient(to top, rgba(252, 249, 247, 0.98) 72%, rgba(252, 249, 247, 0));
+      z-index: 40;
+    }
+
+    .cta-btn {
+      width: 100%;
+      border: 1px solid rgba(212, 175, 106, 0.38);
+      border-radius: 15px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #14493B 0%, #09241D 100%);
+      color: #FCF9F7;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(9, 36, 29, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(232, 207, 155, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4.4s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 60% { left: -80%; }
+      100% { left: 140%; }
+    }
+
+    .cta-btn:active { transform: scale(0.98); }
+
+    .cta-price-label {
+      display: inline-block;
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .cta-price-label.pop { animation: pricePop 0.34s var(--ease-luxe); }
+    @keyframes pricePop {
+      0% { opacity: 0.4; transform: translateY(4px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cta-sub {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* Demo lock modal */
+    .demo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 16, 18, 0.56);
+      backdrop-filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .demo-modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .demo-modal-card {
+      width: 100%;
+      max-width: 364px;
+      background: var(--bg);
+      background-image: radial-gradient(90% 50% at 85% 0%, rgba(249, 198, 223, 0.45) 0%, transparent 70%);
+      border: 1px solid var(--border-rose);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 26px 64px rgba(15, 12, 14, 0.34);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.28s var(--ease-luxe);
+      text-align: center;
+    }
+
+    .demo-modal.open .demo-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .demo-modal-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--rose);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 11px;
+    }
+
+    .demo-modal-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .demo-modal-text {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .demo-modal-preview {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px dashed rgba(15, 58, 47, 0.28);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .demo-modal-btn {
+      width: 100%;
+      border: 1px solid rgba(212, 175, 106, 0.36);
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #14493B 0%, #09241D 100%);
+      color: #FCF9F7;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .demo-modal-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bg-layer"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- Intro splash with FLIP fly-to-header -->
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+      <div class="intro-backdrop" id="introBackdrop"></div>
+      <div class="intro-logo-stage" id="introLogoStage">
+        <div class="intro-sheen"></div>
+        <svg class="brand-logo-svg" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="TWENTY SEVEN beauty lab">
+          <g fill="#E67BAE" font-family="'Cormorant Garamond', Georgia, serif" font-weight="400" opacity="0.42">
+            <text x="220" y="164" font-size="188" text-anchor="middle">2</text>
+            <text x="330" y="198" font-size="188" text-anchor="middle">7</text>
+          </g>
+          <g fill="#221D20" font-family="'Cormorant Garamond', Georgia, serif" text-anchor="middle">
+            <text x="280" y="114" font-size="52" letter-spacing="4.5" font-weight="500">TWENTY SEVEN</text>
+            <text x="280" y="148" font-size="24" letter-spacing="11" font-weight="400">beauty lab</text>
+          </g>
+        </svg>
+      </div>
+      <div class="intro-caption" id="introCaption">Подарочный сертификат</div>
+    </div>
+
+    <div class="content">
+      <div class="demo-bar topbar-reveal">
+        <span class="demo-bar-dot"></span>
+        <span>Демо-прототип для Twenty Seven Beauty Lab</span>
+      </div>
+
+      <div class="topbar">
+        <div id="brandLogo">
+          <svg class="brand-logo-svg" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="TWENTY SEVEN beauty lab">
+            <g fill="#E67BAE" font-family="'Cormorant Garamond', Georgia, serif" font-weight="400" opacity="0.42">
+              <text x="220" y="164" font-size="188" text-anchor="middle">2</text>
+              <text x="330" y="198" font-size="188" text-anchor="middle">7</text>
+            </g>
+            <g fill="#221D20" font-family="'Cormorant Garamond', Georgia, serif" text-anchor="middle">
+              <text x="280" y="114" font-size="52" letter-spacing="4.5" font-weight="500">TWENTY SEVEN</text>
+              <text x="280" y="148" font-size="24" letter-spacing="11" font-weight="400">beauty lab</text>
+            </g>
+          </svg>
+        </div>
+        <div class="award-pill topbar-reveal">
+          <svg class="award-star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.2L9.9 5.5L14.6 6L11.1 9.1L12.1 13.8L8 11.4L3.9 13.8L4.9 9.1L1.4 6L6.1 5.5L8 1.2Z"/>
+          </svg>
+          DIKIDI 4.9 · AWARDS ’25
+        </div>
+      </div>
+
+      <section class="hero reveal d1">
+        <div class="hero-kicker">Подарочный сертификат · Наб. Славского, 64/1</div>
+        <h1>
+          Подарите
+          <em>
+            время для себя
+            <svg class="hero-underline" viewBox="0 0 180 7" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 5C54 1.4 126 1.4 178 4.8" stroke="#E67BAE" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </em>
+        </h1>
+        <p class="hero-sub">Именной электронный сертификат в студию красоты Twenty Seven придёт в WhatsApp за минуту — красиво оформим и подпишем для близкого человека.</p>
+      </section>
+
+      <div class="section-head reveal d2">
+        <span>6 направлений студии</span>
+        <span class="swipe-hint">Смахните ← → или ↻ оборот</span>
+      </div>
+
+      <div class="deck-stage reveal d3 is-stacked" id="deck">
+        <!-- 0: Маникюр / Педикюр -->
+        <div class="cert-card cert-card--blush is-light-card pos-active" data-index="0" data-name="Идеальные руки (Маникюр / Педикюр)" data-price="10 500 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">01 · Маникюр / Педикюр</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">Ногти</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">10 500 ₸</div>
+                  <div class="cert-meta">Идеальные руки</div>
+                  <p class="cert-desc">Комби-маникюр с укреплением гелем и покрытием — или Smart-педикюр с покрытием (10 000–11 000 ₸).</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">✓ Выбран</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-01</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Идеальные руки</div>
+                  <ul class="back-list">
+                    <li>Комби-маникюр + укрепление гелем + покрытие</li>
+                    <li>Альтернатива: Smart-педикюр с покрытием (10 000–11 000 ₸)</li>
+                    <li>Именной электронный сертификат в WhatsApp</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1: Брови и ресницы -->
+        <div class="cert-card cert-card--champagne is-light-card pos-right-1" data-index="1" data-name="Взгляд без макияжа (Брови и ресницы)" data-price="15 000 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">02 · Брови и ресницы</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">Взгляд</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">15 000 ₸</div>
+                  <div class="cert-meta">Взгляд без макияжа</div>
+                  <p class="cert-desc">Долговременная укладка бровей или ламинирование + ботокс ресниц для естественной выразительности.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-02</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Взгляд без макияжа</div>
+                  <ul class="back-list">
+                    <li>На выбор: долговременная укладка бровей</li>
+                    <li>Или ламинирование + уходовый ботокс ресниц</li>
+                    <li>Удобная запись в DIKIDI или через администратора</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Хит · Комплекс -->
+        <div class="cert-card cert-card--plum is-dark-card pos-right-2" data-index="2" data-name="Брови + Ресницы PRO (Хит · Комплекс)" data-price="24 000 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">03 · Комплекс</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">Хит</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">24 000 ₸</div>
+                  <div class="cert-meta">Брови + Ресницы PRO</div>
+                  <p class="cert-desc">Ламинирование ресниц + коррекция и окрашивание бровей (или 30 000 ₸ с долговременной укладкой).</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-03</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Брови + Ресницы PRO</div>
+                  <ul class="back-list">
+                    <li>Ламинирование ресниц + коррекция и окрашивание бровей</li>
+                    <li>Расширенный вариант с долговременной укладкой — 30 000 ₸</li>
+                    <li>Самый популярный бьюти-комплекс студии</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Макияж и образ -->
+        <div class="cert-card cert-card--charcoal is-dark-card pos-back" data-index="3" data-name="Вечерний образ (Макияж и образ)" data-price="22 000 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">04 · Макияж и образ</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">TOP-визажист</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">22 000 ₸</div>
+                  <div class="cert-meta">Вечерний образ</div>
+                  <p class="cert-desc">Профессиональный макияж от TOP-визажиста студии — или вечерние локоны / причёска от 15 000 ₸.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-04</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Вечерний образ</div>
+                  <ul class="back-list">
+                    <li>Стойкий профессиональный макияж от TOP-визажиста</li>
+                    <li>Возможен выбор вечерних локонов или причёски (от 15 000 ₸)</li>
+                    <li>Идеальный подарок к торжеству, фотосессии или свиданию</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Волосы -->
+        <div class="cert-card cert-card--satin is-light-card pos-left-2" data-index="4" data-name="Реконструкция волос (Волосы)" data-price="25 000 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">05 · Волосы</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">TOP-стилист</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">25 000 ₸</div>
+                  <div class="cert-meta">Реконструкция волос</div>
+                  <p class="cert-desc">Ботокс или кератиновое восстановление волос от TOP-стилиста — гладкость, плотность и живой блеск.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-05</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">Реконструкция волос</div>
+                  <ul class="back-list">
+                    <li>Ботокс или кератиновое восстановление волос</li>
+                    <li>Индивидуальный подбор состава TOP-стилистом</li>
+                    <li>Заметный уходовый результат на несколько месяцев</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: VIP · Депозит (Signature Emerald & Gold) -->
+        <div class="cert-card cert-card--emerald is-dark-card pos-left-1" data-index="5" data-name="День красоты в 27 Beauty Lab (VIP · Депозит)" data-price="50 000 ₸">
+          <div class="card-flipper">
+            <div class="card-face">
+              <div class="card-wm" aria-hidden="true">27</div>
+              <div class="sheen"></div>
+              <div class="cert-inner">
+                <div>
+                  <div class="cert-top">
+                    <span class="cert-tier">06 · VIP · Депозит</span>
+                    <span class="cert-head-right">
+                      <span class="cert-flip-btn" aria-hidden="true">↻</span>
+                      <span class="cert-badge">VIP</span>
+                    </span>
+                  </div>
+                  <div class="cert-price">50 000 ₸</div>
+                  <div class="cert-meta">День красоты в 27 Beauty Lab</div>
+                  <p class="cert-desc">Свободный депозит на любые услуги студии: маникюр, макияж, причёска, брови, ресницы, перманент.</p>
+                </div>
+                <div>
+                  <div class="cert-live-sign"></div>
+                  <div class="cert-footer">
+                    <span class="cert-mini-brand">TWENTY SEVEN</span>
+                    <span class="cert-state">Выбрать</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <div class="cert-inner">
+                <div>
+                  <div class="back-top">
+                    <span>№ TS-2026-VIP</span>
+                    <span>↻</span>
+                  </div>
+                  <div class="back-title">День красоты в 27 Beauty Lab</div>
+                  <ul class="back-list">
+                    <li>Свободный депозит на любые услуги студии без ограничений</li>
+                    <li>Маникюр, макияж, причёска, брови, ресницы, перманент</li>
+                    <li>Можно использовать за один визит или разбить на несколько</li>
+                  </ul>
+                </div>
+                <div class="back-foot">
+                  <span>Наб. Славского, 64/1</span>
+                  <span>08:00–20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Category Tabs (3x2 grid, zero card duplication) -->
+      <div class="deck-tabs reveal d3" id="deckTabs">
+        <button class="deck-tab active" data-index="0" type="button">
+          <span>Маникюр</span>
+          <span class="tab-price">10 500 ₸</span>
+        </button>
+        <button class="deck-tab" data-index="1" type="button">
+          <span>Взгляд</span>
+          <span class="tab-price">15 000 ₸</span>
+        </button>
+        <button class="deck-tab" data-index="2" type="button">
+          <span>Хит · PRO</span>
+          <span class="tab-price">24 000 ₸</span>
+        </button>
+        <button class="deck-tab" data-index="3" type="button">
+          <span>Макияж</span>
+          <span class="tab-price">22 000 ₸</span>
+        </button>
+        <button class="deck-tab" data-index="4" type="button">
+          <span>Волосы</span>
+          <span class="tab-price">25 000 ₸</span>
+        </button>
+        <button class="deck-tab" data-index="5" type="button">
+          <span>VIP Депозит</span>
+          <span class="tab-price">50 000 ₸</span>
+        </button>
+      </div>
+
+      <!-- Live Personalization -->
+      <div class="panel scroll-reveal">
+        <div class="panel-title">Подписать сертификат</div>
+        <div class="field">
+          <label for="recipient">Кому подарок?</label>
+          <input type="text" id="recipient" placeholder="Например: Алине / Любимой маме / Подруге" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sender">От кого? (необязательно)</label>
+          <input type="text" id="sender" placeholder="Ваше имя" maxlength="32" autocomplete="off">
+        </div>
+        <div class="live-tip">Подпись сразу появится на выбранном сертификате выше ↑</div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="panel scroll-reveal">
+        <div class="panel-title">Как это работает</div>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Выбираете услугу и подписываете имя</strong>
+              <span>Пролистайте 6 форматов, переверните карту для состава и добавьте подпись.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Оплачиваете переводом на Kaspi</strong>
+              <span>Кнопка ниже откроет WhatsApp студии с уже заполненным текстом заказа.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Получаете именной сертификат в WhatsApp</strong>
+              <span>Через минуту готовый макет с уникальным номером у вас — можно сразу пересылать.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-sign scroll-reveal">
+        <div><strong>TWENTY SEVEN beauty lab</strong></div>
+        <div>г. Усть-Каменогорск, Набережная Славского, 64/1 · Ежедневно 08:00–20:00</div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/twentyseven_beautylab/" target="_blank" rel="noopener noreferrer">@twentyseven_beautylab</a>
+          <a href="https://dikidi.net/ru/profile/twenty_seven_269825" target="_blank" rel="noopener noreferrer">Онлайн-запись DIKIDI</a>
+          <a href="https://wa.me/77052789696" target="_blank" rel="noopener noreferrer">+7 705 278-96-96</a>
+        </div>
+      </footer>
+    </div>
+
+    <div class="sticky-cta">
+      <button class="cta-btn" id="buyBtn" type="button">
+        <span>Подарить сертификат · <span class="cta-price-label">10 500 ₸</span></span>
+      </button>
+      <div class="cta-sub">Откроется WhatsApp · Оплата переводом на Kaspi</div>
+    </div>
+
+    <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="demo-modal-card">
+        <span class="demo-modal-badge">Демо-версия</span>
+        <div class="demo-modal-title" id="demoModalTitle">Оформление отключено в демо</div>
+        <p class="demo-modal-text">В рабочей версии эта кнопка сразу откроет WhatsApp студии с готовым сообщением клиента:</p>
+        <div class="demo-modal-preview" id="demoModalPreview"></div>
+        <button class="demo-modal-btn" id="demoModalClose" type="button">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const cards = Array.from(document.querySelectorAll('.cert-card'));
+    const tabs = Array.from(document.querySelectorAll('.deck-tab'));
+    const buyBtn = document.getElementById('buyBtn');
+    const recipientInput = document.getElementById('recipient');
+    const senderInput = document.getElementById('sender');
+    const liveSigns = Array.from(document.querySelectorAll('.cert-live-sign'));
+
+    const n = cards.length;
+    let activeIndex = 0;
+
+    function signedDiff(i, center) {
+      const raw = (i - center + n) % n;
+      return raw <= Math.floor(n / 2) ? raw : raw - n;
+    }
+
+    let currentDiffs = cards.map((_, i) => signedDiff(i, activeIndex));
+    let wrapTimer = null;
+    let signGlowTimer = null;
+
+    function applyDeckPositions(index, userInitiated = false) {
+      const normalized = ((index % n) + n) % n;
+      const prevDiffs = currentDiffs.slice();
+      activeIndex = normalized;
+
+      clearTimeout(wrapTimer);
+      currentDiffs = cards.map((card, i) => {
+        card.classList.remove(
+          'pos-active', 'pos-left-1', 'pos-right-1',
+          'pos-left-2', 'pos-right-2', 'pos-back',
+          'pos-wrap', 'pos-outgoing'
+        );
+        const diff = signedDiff(i, normalized);
+
+        if (diff === 0) {
+          card.classList.add('pos-active');
+        } else {
+          card.classList.remove('is-flipped');
+          if (diff === -1) card.classList.add('pos-left-1');
+          else if (diff === 1) card.classList.add('pos-right-1');
+          else if (diff === -2) card.classList.add('pos-left-2');
+          else if (diff === 2) card.classList.add('pos-right-2');
+          else card.classList.add('pos-back');
+        }
+
+        if (prevDiffs[i] === 0 && diff !== 0) card.classList.add('pos-outgoing');
+        if (Math.abs(diff - prevDiffs[i]) >= 3) card.classList.add('pos-wrap');
+
+        card.querySelector('.cert-state').textContent = diff === 0 ? '✓ Выбран' : 'Выбрать';
+        return diff;
+      });
+
+      wrapTimer = setTimeout(() => {
+        cards.forEach((c) => c.classList.remove('pos-wrap', 'pos-outgoing'));
+      }, 540);
+
+      tabs.forEach((tab, i) => tab.classList.toggle('active', i === normalized));
+      const price = cards[normalized].dataset.price;
+      buyBtn.innerHTML = `<span>Подарить сертификат · <span class="cta-price-label pop">${price}</span></span>`;
+
+      if (userInitiated && navigator.vibrate) {
+        try { navigator.vibrate(8); } catch (e) {}
+      }
+    }
+
+    function stepDeck(delta) {
+      applyDeckPositions(activeIndex + delta, true);
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (card.dataset.justDragged === '1') {
+          card.dataset.justDragged = '0';
+          return;
+        }
+        if (idx !== activeIndex) {
+          applyDeckPositions(idx, true);
+        } else {
+          card.classList.toggle('is-flipped');
+          if (navigator.vibrate) {
+            try { navigator.vibrate(6); } catch (e) {}
+          }
+        }
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        if (idx !== activeIndex) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        card.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '20%');
+      });
+    });
+
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => applyDeckPositions(idx, true)));
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') stepDeck(-1);
+      else if (e.key === 'ArrowRight') stepDeck(1);
+    });
+
+    let touchStartX = 0, touchStartY = 0, isDragging = false;
+    deck.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+      isDragging = true;
+    }, { passive: true });
+
+    deck.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        const clamped = Math.max(-38, Math.min(38, dx * 0.36));
+        cards[activeIndex].classList.add('is-dragging');
+        cards[activeIndex].style.setProperty('--drag-x', `${clamped.toFixed(1)}px`);
+      }
+    }, { passive: true });
+
+    deck.addEventListener('touchend', (e) => {
+      isDragging = false;
+      cards.forEach((c) => {
+        c.classList.remove('is-dragging');
+        c.style.setProperty('--drag-x', '0px');
+      });
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 12) {
+        cards.forEach((c) => { c.dataset.justDragged = '1'; });
+        setTimeout(() => cards.forEach((c) => { c.dataset.justDragged = '0'; }), 80);
+      }
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
+        stepDeck(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      const active = cards[activeIndex];
+      if (!active || active.classList.contains('is-dragging')) return;
+      active.style.setProperty('--ry', `${Math.max(-7, Math.min(7, e.gamma * 0.25)).toFixed(2)}deg`);
+      active.style.setProperty('--rx', `${Math.max(-5, Math.min(5, (e.beta - 45) * 0.15)).toFixed(2)}deg`);
+      active.style.setProperty('--mx', `${Math.max(10, Math.min(90, 50 + e.gamma * 1.4)).toFixed(1)}%`);
+      active.style.setProperty('--my', `${Math.max(10, Math.min(90, 35 + (e.beta - 45) * 0.8)).toFixed(1)}%`);
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function updateLiveSign() {
+      const to = recipientInput.value.trim();
+      const from = senderInput.value.trim();
+      let html = '';
+      if (to && from) html = `<span>Кому:</span>${escapeHtml(to)} &nbsp;·&nbsp; <span>От:</span>${escapeHtml(from)}`;
+      else if (to) html = `<span>Кому:</span>${escapeHtml(to)}`;
+      else if (from) html = `<span>От:</span>${escapeHtml(from)}`;
+      liveSigns.forEach((el) => { el.innerHTML = html; el.classList.toggle('visible', Boolean(html)); });
+
+      const activeCard = cards[activeIndex];
+      if (activeCard && html) {
+        activeCard.classList.add('just-signed');
+        clearTimeout(signGlowTimer);
+        signGlowTimer = setTimeout(() => activeCard.classList.remove('just-signed'), 600);
+      }
+    }
+
+    recipientInput.addEventListener('input', updateLiveSign);
+    senderInput.addEventListener('input', updateLiveSign);
+
+    const DEMO_LOCK = true;
+    const demoModal = document.getElementById('demoModal');
+    const demoModalPreview = document.getElementById('demoModalPreview');
+    const demoModalClose = document.getElementById('demoModalClose');
+
+    demoModalClose.addEventListener('click', () => demoModal.classList.remove('open'));
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) demoModal.classList.remove('open');
+    });
+
+    buyBtn.addEventListener('click', () => {
+      const card = cards[activeIndex];
+      const name = card.dataset.name;
+      const price = card.dataset.price;
+      const to = recipientInput.value.trim();
+      const from = senderInput.value.trim();
+      let msg = `Здравствуйте! Хочу оформить подарочный сертификат TWENTY SEVEN beauty lab «${name}» за ${price}.`;
+      if (to) msg += ` Кому: ${to}.`;
+      if (from) msg += ` От кого: ${from}.`;
+
+      if (DEMO_LOCK) {
+        demoModalPreview.textContent = msg;
+        demoModal.classList.add('open');
+        return;
+      }
+
+      window.open(`https://wa.me/77052789696?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // Subtle champagne-gold & powder-rose dust particles with visibility pause
+    (function initParticles() {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, pts = [], rafId = null;
+
+      function resize() {
+        W = canvas.width = Math.min(window.innerWidth, 440);
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 16; i++) {
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 + 0.6,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: Math.random() * 0.15 + 0.03,
+          gold: Math.random() < 0.55,
+          a: Math.random() * 0.24 + 0.08
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pts) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? `rgba(212, 175, 106, ${p.a})` : `rgba(230, 123, 174, ${p.a * 0.85})`;
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(drawParticles);
+      }
+
+      drawParticles();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          drawParticles();
+        }
+      });
+    })();
+
+    // Intro splash + FLIP fly-to-header + fan deck deal-out + scroll reveal
+    (function initExperience() {
+      const overlay = document.getElementById('introOverlay');
+      const backdrop = document.getElementById('introBackdrop');
+      const stage = document.getElementById('introLogoStage');
+      const caption = document.getElementById('introCaption');
+      const brandLogo = document.getElementById('brandLogo');
+      const scrollItems = Array.from(document.querySelectorAll('.scroll-reveal'));
+
+      function showScrollItems() {
+        if (!('IntersectionObserver' in window)) {
+          scrollItems.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        scrollItems.forEach((el) => io.observe(el));
+        setTimeout(() => scrollItems.forEach((el) => el.classList.add('in-view')), 1600);
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (overlay) overlay.style.display = 'none';
+        document.body.classList.add('is-ready', 'intro-done');
+        deck.classList.remove('is-stacked');
+        scrollItems.forEach((el) => el.classList.add('in-view'));
+        return;
+      }
+
+      const readyGate = Promise.race([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        new Promise((r) => setTimeout(r, 240))
+      ]);
+
+      readyGate.then(() => {
+        requestAnimationFrame(() => {
+          stage.classList.add('bloom');
+          caption.classList.add('show');
+        });
+
+        setTimeout(() => {
+          const fromRect = stage.getBoundingClientRect();
+          const toRect = brandLogo.getBoundingClientRect();
+          const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+          const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+          const scaleRatio = toRect.width / (fromRect.width || 1);
+
+          overlay.style.pointerEvents = 'none';
+          caption.classList.add('hide');
+          backdrop.style.opacity = '0';
+          stage.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scaleRatio.toFixed(3)})`;
+        }, 460);
+
+        setTimeout(() => {
+          document.body.classList.add('is-ready');
+          deck.classList.remove('is-stacked');
+          showScrollItems();
+        }, 600);
+
+        setTimeout(() => {
+          document.body.classList.add('intro-done');
+          overlay.style.opacity = '0';
+          overlay.style.transition = 'opacity 0.14s ease';
+          setTimeout(() => { overlay.style.display = 'none'; }, 150);
+        }, 1080);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FCF9F7">
+  <title>Генератор сертификатов · TWENTY SEVEN beauty lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F7;
+      --blush: #FDF4F8;
+      --rose: #F9C6DF;
+      --rose-deep: #E67BAE;
+      --emerald: #0F3A2F;
+      --gold: #D4AF6A;
+      --ink: #1E1A1D;
+      --muted: #6A5E64;
+      --border: rgba(30, 26, 29, 0.12);
+      --border-rose: rgba(230, 123, 174, 0.30);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(85% 40% at 88% 4%, rgba(249, 198, 223, 0.52) 0%, transparent 66%),
+        radial-gradient(65% 38% at 12% 85%, rgba(212, 175, 106, 0.14) 0%, transparent 68%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 46px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--rose);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(30, 26, 29, 0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    label:first-child { margin-top: 0; }
+
+    select, input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 29, 0.18);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 58, 47, 0.10);
+    }
+
+    .custom-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--blush);
+      border: 1px dashed var(--border-rose);
+    }
+
+    .custom-box.show { display: block; }
+
+    .code-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-row input { flex: 1; }
+
+    .regen-btn {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 58, 47, 0.22);
+      background: var(--blush);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .regen-btn:active { transform: scale(0.97); }
+
+    .btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid rgba(212, 175, 106, 0.42);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #14493B 0%, #09241D 100%);
+      color: #FCF9F7;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(9, 36, 29, 0.24);
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn.is-locked {
+      background: var(--blush);
+      color: var(--emerald);
+      box-shadow: none;
+      border: 1px solid var(--border-rose);
+    }
+
+    .lock-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(249, 198, 223, 0.34);
+      border: 1px dashed var(--border-rose);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      text-align: center;
+      display: none;
+    }
+
+    .lock-note.show { display: block; }
+
+    .preview-box { text-align: center; }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(30, 26, 29, 0.14);
+      display: block;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>Генератор сертификата</h1>
+      <span class="badge" id="modeBadge">Демо-режим</span>
+    </div>
+    <p class="sub">Выберите услугу или впишите свою сумму, добавьте имя получателя — администратор выпустит именной макет 1080×1920 за 5 секунд прямо с телефона.</p>
+
+    <div class="card">
+      <label for="tier">Услуга или номинал</label>
+      <select id="tier">
+        <option value="0" selected>Маникюр / Педикюр · Идеальные руки — 10 500 ₸</option>
+        <option value="1">Брови и ресницы · Взгляд без макияжа — 15 000 ₸</option>
+        <option value="2">Хит · Комплекс · Брови + Ресницы PRO — 24 000 ₸</option>
+        <option value="3">Макияж и образ · Вечерний образ — 22 000 ₸</option>
+        <option value="4">Волосы · Реконструкция волос — 25 000 ₸</option>
+        <option value="5">VIP · Депозит · День красоты в 27 Beauty Lab — 50 000 ₸</option>
+        <option value="custom">Свой вариант (своя услуга / сумма)</option>
+      </select>
+
+      <div class="custom-box" id="customBox">
+        <label for="customTitle">Название услуги или депозита</label>
+        <input type="text" id="customTitle" value="Подарочный депозит" maxlength="38" autocomplete="off">
+
+        <label for="customPrice">Сумма (например: 35 000 ₸)</label>
+        <input type="text" id="customPrice" value="30 000 ₸" maxlength="20" autocomplete="off">
+
+        <label for="customLine1">Состав / описание (необязательно)</label>
+        <input type="text" id="customLine1" value="На любые услуги студии TWENTY SEVEN" maxlength="54" autocomplete="off">
+
+        <label for="customTheme">Стиль карточки</label>
+        <select id="customTheme">
+          <option value="emerald" selected>Бархатный изумруд и золото (VIP)</option>
+          <option value="plum">Глубокая роза и золото</option>
+          <option value="blush">Пудровый шёлк</option>
+        </select>
+      </div>
+
+      <label for="to">Кому (любой падеж)</label>
+      <input type="text" id="to" placeholder="Например: Алине / Любимой маме" maxlength="40" autocomplete="off">
+
+      <label for="from">От кого (необязательно)</label>
+      <input type="text" id="from" placeholder="Например: Светлана" maxlength="32" autocomplete="off">
+
+      <label for="valid">Срок действия</label>
+      <input type="text" id="valid" value="3 месяца с даты покупки" maxlength="40">
+
+      <label for="certCode">Уникальный номер (защита от повторов)</label>
+      <div class="code-row">
+        <input type="text" id="certCode" maxlength="20">
+        <button type="button" class="regen-btn" id="regenCodeBtn">Новый</button>
+      </div>
+
+      <button class="btn is-locked" id="downloadBtn" type="button">Скачать сертификат (доступно после запуска)</button>
+      <div class="lock-note" id="lockNote">В демо-версии скачивание отключено и на макете стоит водяной знак. После запуска отдаёт чистый JPG 1080×1920 в 1 клик.</div>
+    </div>
+
+    <div class="preview-box">
+      <canvas id="certCanvas" width="1080" height="1920"></canvas>
+      <p class="hint" id="previewHint">Демо-прототип: водяной знак убирается сразу после запуска рабочей версии.</p>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = {
+      blush: {
+        top: '#FFF7FB',
+        bottom: '#F6CFE2',
+        border: 'rgba(230, 123, 174, 0.45)',
+        innerBorder: 'rgba(230, 123, 174, 0.25)',
+        badgeBg: '#1E1A1D',
+        badgeText: '#FCF9F7',
+        title: '#0F3A2F',
+        price: '#1E1A1D',
+        line1: '#1E1A1D',
+        line2: '#5B4D54',
+        divider: 'rgba(30, 26, 29, 0.20)',
+        wm: 'rgba(230, 123, 174, 0.16)',
+        shine: 'rgba(255, 255, 255, 0.50)'
+      },
+      champagne: {
+        top: '#FDF9F1',
+        bottom: '#EEE0C6',
+        border: 'rgba(212, 175, 106, 0.55)',
+        innerBorder: 'rgba(212, 175, 106, 0.30)',
+        badgeBg: '#1E1A1D',
+        badgeText: '#FCF9F7',
+        title: '#0F3A2F',
+        price: '#1E1A1D',
+        line1: '#1E1A1D',
+        line2: '#5F5548',
+        divider: 'rgba(130, 102, 52, 0.25)',
+        wm: 'rgba(212, 175, 106, 0.18)',
+        shine: 'rgba(255, 255, 255, 0.48)'
+      },
+      plum: {
+        top: '#442032',
+        bottom: '#220F19',
+        border: 'rgba(249, 198, 223, 0.32)',
+        innerBorder: 'rgba(249, 198, 223, 0.18)',
+        badgeBg: '#F9C6DF',
+        badgeText: '#26111B',
+        title: '#F9C6DF',
+        price: '#FFFFFF',
+        line1: '#FCF9F7',
+        line2: 'rgba(249, 198, 223, 0.84)',
+        divider: 'rgba(249, 198, 223, 0.26)',
+        wm: 'rgba(249, 198, 223, 0.08)',
+        shine: 'rgba(249, 198, 223, 0.12)'
+      },
+      charcoal: {
+        top: '#2C2529',
+        bottom: '#151214',
+        border: 'rgba(212, 175, 106, 0.34)',
+        innerBorder: 'rgba(212, 175, 106, 0.18)',
+        badgeBg: '#D4AF6A',
+        badgeText: '#171416',
+        title: '#F9C6DF',
+        price: '#FFFFFF',
+        line1: '#FCF9F7',
+        line2: 'rgba(252, 249, 247, 0.78)',
+        divider: 'rgba(212, 175, 106, 0.28)',
+        wm: 'rgba(212, 175, 106, 0.09)',
+        shine: 'rgba(212, 175, 106, 0.11)'
+      },
+      satin: {
+        top: '#FBE4F0',
+        bottom: '#E9B2CE',
+        border: 'rgba(196, 94, 146, 0.36)',
+        innerBorder: 'rgba(30, 26, 29, 0.13)',
+        badgeBg: '#1E1A1D',
+        badgeText: '#FCF9F7',
+        title: '#0F3A2F',
+        price: '#1E1A1D',
+        line1: '#1E1A1D',
+        line2: '#4F3F47',
+        divider: 'rgba(30, 26, 29, 0.20)',
+        wm: 'rgba(255, 255, 255, 0.26)',
+        shine: 'rgba(255, 255, 255, 0.40)'
+      },
+      emerald: {
+        top: '#14493B',
+        bottom: '#08231C',
+        border: 'rgba(212, 175, 106, 0.56)',
+        innerBorder: 'rgba(212, 175, 106, 0.26)',
+        badgeBg: '#D4AF6A',
+        badgeText: '#0A221B',
+        title: '#FFFFFF',
+        price: '#E8CF9B',
+        line1: '#FCF9F7',
+        line2: 'rgba(232, 207, 155, 0.86)',
+        divider: 'rgba(212, 175, 106, 0.32)',
+        wm: 'rgba(212, 175, 106, 0.11)',
+        shine: 'rgba(212, 175, 106, 0.14)'
+      }
+    };
+
+    const TIERS = [
+      {
+        badge: 'МАНИКЮР / ПЕДИКЮР',
+        title: 'Идеальные руки',
+        price: '10 500 ₸',
+        line1: 'Комби-маникюр + укрепление гелем + покрытие',
+        line2: 'Или Smart-педикюр с покрытием (10 000–11 000 ₸)',
+        theme: 'blush',
+        file: 'TwentySeven_Nails_10500'
+      },
+      {
+        badge: 'БРОВИ И РЕСНИЦЫ',
+        title: 'Взгляд без макияжа',
+        price: '15 000 ₸',
+        line1: 'Долговременная укладка бровей',
+        line2: 'Или ламинирование + ботокс ресниц',
+        theme: 'champagne',
+        file: 'TwentySeven_LashesBrows_15000'
+      },
+      {
+        badge: 'ХИТ · КОМПЛЕКС',
+        title: 'Брови + Ресницы PRO',
+        price: '24 000 ₸',
+        line1: 'Ламинирование ресниц + коррекция и окрашивание бровей',
+        line2: 'Возможен вариант с долговременной укладкой (30 000 ₸)',
+        theme: 'plum',
+        file: 'TwentySeven_ComplexPRO_24000'
+      },
+      {
+        badge: 'МАКИЯЖ И ОБРАЗ',
+        title: 'Вечерний образ',
+        price: '22 000 ₸',
+        line1: 'Профессиональный макияж от TOP-визажиста',
+        line2: 'Или вечерние локоны / причёска от 15 000 ₸',
+        theme: 'charcoal',
+        file: 'TwentySeven_Makeup_22000'
+      },
+      {
+        badge: 'ВОЛОСЫ · TOP-СТИЛИСТ',
+        title: 'Реконструкция волос',
+        price: '25 000 ₸',
+        line1: 'Ботокс или кератиновое восстановление волос',
+        line2: 'Индивидуальный подбор состава TOP-стилистом',
+        theme: 'satin',
+        file: 'TwentySeven_Hair_25000'
+      },
+      {
+        badge: 'VIP · ДЕПОЗИТ',
+        title: 'День красоты в 27 Beauty Lab',
+        price: '50 000 ₸',
+        line1: 'Свободный депозит на любые услуги студии',
+        line2: 'Маникюр, макияж, причёска, брови, ресницы, перманент',
+        theme: 'emerald',
+        file: 'TwentySeven_VIP_50000'
+      }
+    ];
+
+    const DEMO_LOCK = true;
+
+    const canvas = document.getElementById('certCanvas');
+    const ctx = canvas.getContext('2d');
+    const tierEl = document.getElementById('tier');
+    const customBox = document.getElementById('customBox');
+    const customTitleEl = document.getElementById('customTitle');
+    const customPriceEl = document.getElementById('customPrice');
+    const customLine1El = document.getElementById('customLine1');
+    const customThemeEl = document.getElementById('customTheme');
+    const toEl = document.getElementById('to');
+    const fromEl = document.getElementById('from');
+    const validEl = document.getElementById('valid');
+    const codeEl = document.getElementById('certCode');
+    const regenCodeBtn = document.getElementById('regenCodeBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const lockNote = document.getElementById('lockNote');
+    const modeBadge = document.getElementById('modeBadge');
+    const previewHint = document.getElementById('previewHint');
+
+    if (!DEMO_LOCK) {
+      downloadBtn.classList.remove('is-locked');
+      downloadBtn.textContent = 'Скачать сертификат (JPG 1080×1920)';
+      modeBadge.textContent = 'Рабочий режим';
+      previewHint.textContent = 'Готовый макет 1080×1920 JPG — удобно отправлять в WhatsApp.';
+    }
+
+    function genCode() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const rnd = String(Math.floor(100 + Math.random() * 900));
+      return `TS-${dd}${mm}-${rnd}`;
+    }
+
+    codeEl.value = genCode();
+    regenCodeBtn.addEventListener('click', () => {
+      codeEl.value = genCode();
+      render();
+    });
+
+    function roundRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawSpacedText(text, cx, y, spacing) {
+      const chars = Array.from(text);
+      const widths = chars.map((ch) => ctx.measureText(ch).width);
+      const total = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+      let curX = cx - total / 2;
+      ctx.textAlign = 'left';
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], curX, y);
+        curX += widths[i] + spacing;
+      }
+      ctx.textAlign = 'center';
+    }
+
+    function draw27Logo(cx, centerY) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Staggered "2" and "7" in muted powder rose (#E67BAE)
+      ctx.fillStyle = 'rgba(230, 123, 174, 0.42)';
+      ctx.font = '400 264px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('2', cx - 72, centerY - 22);
+      ctx.fillText('7', cx + 74, centerY + 26);
+
+      // Overlaid 2-line classic serif wordmark in charcoal (#221D20)
+      ctx.fillStyle = '#221D20';
+      ctx.font = '500 66px "Cormorant Garamond", Georgia, serif';
+      drawSpacedText('TWENTY SEVEN', cx, centerY - 8, 5);
+
+      ctx.font = '400 32px "Cormorant Garamond", Georgia, serif';
+      drawSpacedText('beauty lab', cx, centerY + 38, 13);
+      ctx.restore();
+    }
+
+    function getActiveTier() {
+      if (tierEl.value === 'custom') {
+        return {
+          badge: 'ИНДИВИДУАЛЬНЫЙ СЕРТИФИКАТ',
+          title: customTitleEl.value.trim() || 'Подарочный депозит',
+          price: customPriceEl.value.trim() || '30 000 ₸',
+          line1: customLine1El.value.trim() || 'На любые услуги студии TWENTY SEVEN',
+          line2: 'Маникюр, макияж, причёска, брови, ресницы, волосы',
+          theme: customThemeEl.value || 'emerald',
+          file: 'TwentySeven_Custom'
+        };
+      }
+      return TIERS[Number(tierEl.value)];
+    }
+
+    function fitFontSize(text, maxWidth, baseSize, fontWeight, fontFamily) {
+      let size = baseSize;
+      while (size > 24) {
+        ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+        if (ctx.measureText(text).width <= maxWidth) break;
+        size -= 2;
+      }
+      return size;
+    }
+
+    function render() {
+      const W = 1080, H = 1920;
+      const cx = W / 2;
+      const t = getActiveTier();
+      const th = THEMES[t.theme] || THEMES.emerald;
+      const to = toEl.value.trim();
+      const from = fromEl.value.trim();
+      const valid = validEl.value.trim() || '3 месяца с даты покупки';
+      const certCode = codeEl.value.trim();
+
+      // 1. Milky pearl background with soft powder-rose & champagne silk washes
+      ctx.fillStyle = '#FCF9F7';
+      ctx.fillRect(0, 0, W, H);
+
+      const topGlow = ctx.createRadialGradient(W * 0.85, H * 0.08, 30, W * 0.85, H * 0.08, 720);
+      topGlow.addColorStop(0, 'rgba(249, 198, 223, 0.65)');
+      topGlow.addColorStop(1, 'rgba(249, 198, 223, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      const botGlow = ctx.createRadialGradient(W * 0.16, H * 0.88, 20, W * 0.16, H * 0.88, 620);
+      botGlow.addColorStop(0, 'rgba(212, 175, 106, 0.18)');
+      botGlow.addColorStop(1, 'rgba(212, 175, 106, 0)');
+      ctx.fillStyle = botGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Editorial double hairline border frame
+      ctx.strokeStyle = 'rgba(230, 123, 174, 0.30)';
+      ctx.lineWidth = 2;
+      roundRectPath(44, 44, W - 88, H - 88, 34);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(212, 175, 106, 0.28)';
+      ctx.lineWidth = 1.5;
+      roundRectPath(60, 60, W - 120, H - 120, 24);
+      ctx.stroke();
+
+      // 3. Official TWENTY SEVEN beauty lab logo lockup
+      draw27Logo(cx, 250);
+
+      // Editorial pill
+      const pillW = 540, pillH = 52;
+      roundRectPath(cx - pillW / 2, 412, pillW, pillH, 26);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 58, 47, 0.18)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#0F3A2F';
+      ctx.font = '600 20px "Manrope", sans-serif';
+      ctx.fillText('ПОДАРОЧНЫЙ СЕРТИФИКАТ  ·  DIKIDI AWARDS ’25', cx, 439);
+
+      // 4. Central luxury certificate card
+      const cardX = 92, cardY = 516, cardW = W - 184, cardH = 668;
+      ctx.save();
+      ctx.shadowColor = 'rgba(30, 26, 29, 0.22)';
+      ctx.shadowBlur = 48;
+      ctx.shadowOffsetY = 22;
+      roundRectPath(cardX, cardY, cardW, cardH, 38);
+      const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      cardGrad.addColorStop(0, th.top);
+      cardGrad.addColorStop(1, th.bottom);
+      ctx.fillStyle = cardGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Card border + clipped interior shine & "27" watermark
+      ctx.save();
+      roundRectPath(cardX, cardY, cardW, cardH, 38);
+      ctx.clip();
+
+      const shine = ctx.createRadialGradient(cardX + cardW * 0.5, cardY + 90, 20, cardX + cardW * 0.5, cardY + 90, 560);
+      shine.addColorStop(0, th.shine);
+      shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = shine;
+      ctx.fillRect(cardX, cardY, cardW, cardH);
+
+      // Decorative "27" watermark inside card
+      ctx.fillStyle = th.wm;
+      ctx.font = '400 320px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('27', cardX + cardW - 36, cardY + cardH - 110);
+
+      // Inner hairline border
+      ctx.strokeStyle = th.innerBorder;
+      ctx.lineWidth = 2;
+      roundRectPath(cardX + 22, cardY + 22, cardW - 44, cardH - 44, 24);
+      ctx.stroke();
+      ctx.restore();
+
+      // Outer border stroke of card
+      ctx.strokeStyle = th.border;
+      ctx.lineWidth = 2.5;
+      roundRectPath(cardX, cardY, cardW, cardH, 38);
+      ctx.stroke();
+
+      // Badge inside card
+      ctx.textAlign = 'center';
+      ctx.font = '700 20px "Manrope", sans-serif';
+      const badgeW = Math.min(ctx.measureText(t.badge).width + 64, cardW - 100);
+      const badgeH = 48;
+      roundRectPath(cx - badgeW / 2, cardY + 66, badgeW, badgeH, 24);
+      ctx.fillStyle = th.badgeBg;
+      ctx.fill();
+      ctx.fillStyle = th.badgeText;
+      ctx.fillText(t.badge, cx, cardY + 91);
+
+      // Tariff title
+      const titleSize = fitFontSize(t.title, cardW - 110, 56, '600', '"Cormorant Garamond", Georgia, serif');
+      ctx.fillStyle = th.title;
+      ctx.font = `600 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(t.title, cx, cardY + 188);
+
+      // Main price
+      const priceSize = fitFontSize(t.price, cardW - 110, 134, '600', '"Cormorant Garamond", Georgia, serif');
+      ctx.fillStyle = th.price;
+      ctx.font = `600 ${priceSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(t.price, cx, cardY + 324);
+
+      // Editorial hairline divider with diamond ornament
+      const divY = cardY + 434;
+      ctx.strokeStyle = th.divider;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cardX + 74, divY);
+      ctx.lineTo(cx - 24, divY);
+      ctx.moveTo(cx + 24, divY);
+      ctx.lineTo(cardX + cardW - 74, divY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#D4AF6A';
+      ctx.beginPath();
+      ctx.moveTo(cx, divY - 8);
+      ctx.lineTo(cx + 8, divY);
+      ctx.lineTo(cx, divY + 8);
+      ctx.lineTo(cx - 8, divY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Composition lines
+      const l1Size = fitFontSize(t.line1, cardW - 108, 28, '600', '"Manrope", sans-serif');
+      ctx.fillStyle = th.line1;
+      ctx.font = `600 ${l1Size}px "Manrope", sans-serif`;
+      ctx.fillText(t.line1, cx, cardY + 512);
+
+      const l2Size = fitFontSize(t.line2, cardW - 108, 23, '400', '"Manrope", sans-serif');
+      ctx.fillStyle = th.line2;
+      ctx.font = `400 ${l2Size}px "Manrope", sans-serif`;
+      ctx.fillText(t.line2, cx, cardY + 566);
+
+      // 5. Personalization block ("Кому" and "От кого" work independently)
+      if (to) {
+        ctx.fillStyle = '#6A5E64';
+        ctx.font = '600 20px "Manrope", sans-serif';
+        ctx.fillText('ПОЛУЧАТЕЛЬ', cx, 1272);
+
+        const nameSize = fitFontSize(to, W - 200, 88, 'italic 600', '"Cormorant Garamond", Georgia, serif');
+        ctx.fillStyle = '#0F3A2F';
+        ctx.font = `italic 600 ${nameSize}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText(to, cx, 1358);
+
+        const nameW = Math.min(ctx.measureText(to).width + 48, 720);
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.70)';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - nameW / 2, 1412);
+        ctx.lineTo(cx + nameW / 2, 1412);
+        ctx.stroke();
+
+        if (from) {
+          ctx.fillStyle = '#6A5E64';
+          ctx.font = '500 28px "Manrope", sans-serif';
+          ctx.fillText(`От кого: ${from}`, cx, 1474);
+        }
+      } else if (from) {
+        ctx.fillStyle = '#8C7E85';
+        ctx.font = '500 26px "Manrope", sans-serif';
+        ctx.fillText('ПОЛУЧАТЕЛЬ:  ____________________________', cx, 1324);
+
+        ctx.fillStyle = '#0F3A2F';
+        ctx.font = 'italic 600 54px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(`С теплом, ${from}`, cx, 1430);
+      } else {
+        ctx.fillStyle = '#8C7E85';
+        ctx.font = '500 27px "Manrope", sans-serif';
+        ctx.fillText('ПОЛУЧАТЕЛЬ:  ____________________________', cx, 1368);
+      }
+
+      // 6. Bottom salon info card
+      const footY = 1564;
+      roundRectPath(92, footY, W - 184, 246, 28);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(230, 123, 174, 0.28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      if (certCode) {
+        ctx.fillStyle = '#0F3A2F';
+        ctx.font = '700 28px "Manrope", sans-serif';
+        ctx.fillText(`№ ${certCode}`, cx, footY + 54);
+      }
+
+      ctx.fillStyle = '#1E1A1D';
+      ctx.font = '500 24px "Manrope", sans-serif';
+      ctx.fillText(`Срок действия: ${valid}`, cx, footY + 108);
+
+      ctx.fillStyle = '#6A5E64';
+      ctx.font = '400 22px "Manrope", sans-serif';
+      ctx.fillText('г. Усть-Каменогорск, Набережная Славского, 64/1 · 08:00–20:00', cx, footY + 158);
+
+      ctx.fillStyle = '#0F3A2F';
+      ctx.font = '600 22px "Manrope", sans-serif';
+      ctx.fillText('@twentyseven_beautylab  ·  WhatsApp: +7 705 278-96-96', cx, footY + 204);
+
+      // 7. Semi-transparent Demo Watermark
+      if (DEMO_LOCK) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-28 * Math.PI / 180);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 44px "Manrope", sans-serif';
+
+        for (let row = -5; row <= 5; row++) {
+          const y = row * 226;
+          ctx.fillStyle = 'rgba(30, 26, 29, 0.13)';
+          ctx.fillText('ДЕМО  ·  ОБРАЗЕЦ  ·  TWENTY SEVEN  ·  ДЕМО', (row % 2) * 140, y);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.fillText('ДЕМО  ·  ОБРАЗЕЦ  ·  TWENTY SEVEN  ·  ДЕМО', (row % 2) * 140 + 2, y + 2);
+        }
+        ctx.restore();
+      }
+    }
+
+    tierEl.addEventListener('change', () => {
+      customBox.classList.toggle('show', tierEl.value === 'custom');
+      render();
+    });
+
+    [customTitleEl, customPriceEl, customLine1El, customThemeEl, toEl, fromEl, validEl, codeEl].forEach((el) => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    canvas.addEventListener('contextmenu', (e) => {
+      if (DEMO_LOCK) e.preventDefault();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (DEMO_LOCK) {
+        lockNote.classList.add('show');
+        return;
+      }
+      const t = getActiveTier();
+      const safeTo = toEl.value.trim().replace(/[^\wа-яА-ЯёЁ0-9]+/g, '_');
+      const link = document.createElement('a');
+      link.download = safeTo ? `${t.file}_${safeTo}.jpg` : `${t.file}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+    });
+
+    // Ensure Cyrillic Google Fonts are loaded before initial Canvas render
+    Promise.all([
+      document.fonts.load('400 264px "Cormorant Garamond"'),
+      document.fonts.load('italic 600 88px "Cormorant Garamond"'),
+      document.fonts.load('600 28px "Manrope"')
+    ]).catch(() => {}).then(() => {
+      document.fonts.ready.then(render);
+    });
+  </script>
+</body>
+</html>
