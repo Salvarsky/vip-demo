@@ -150,6 +150,28 @@
 
     .btn:active { transform: scale(0.985); }
 
+    .btn.is-locked {
+      background: #dbe9fa;
+      color: #17346c;
+      box-shadow: none;
+      border: 1px solid rgba(35, 83, 166, 0.25);
+    }
+
+    .lock-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(219, 233, 250, 0.65);
+      border: 1px dashed rgba(35, 83, 166, 0.34);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      text-align: center;
+      display: none;
+    }
+
+    .lock-note.show { display: block; }
+
     .preview-box { text-align: center; }
 
     canvas {
@@ -159,6 +181,9 @@
       border: 1px solid var(--border);
       box-shadow: 0 16px 36px rgba(23, 52, 108, 0.14);
       display: block;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .hint {
@@ -173,9 +198,9 @@
   <div class="wrap">
     <div class="head">
       <h1>Генератор сертификата</h1>
-      <span class="badge">Для бариста</span>
+      <span class="badge">Демо-режим</span>
     </div>
-    <p class="sub">Выберите пакет, впишите имя после оплаты на Kaspi и отправьте готовую картинку гостю в WhatsApp.</p>
+    <p class="sub">Попробуйте вписать имя и переключить пакет — так бариста будет выпускать сертификаты за 5 секунд с телефона.</p>
 
     <div class="card">
       <label for="tier">Пакет абонемента</label>
@@ -200,12 +225,13 @@
         <button type="button" class="regen-btn" id="regenCodeBtn">Новый</button>
       </div>
 
-      <button class="btn" id="downloadBtn" type="button">Скачать сертификат (1080×1920)</button>
+      <button class="btn is-locked" id="downloadBtn" type="button">Скачать сертификат (доступно после запуска)</button>
+      <div class="lock-note" id="lockNote">В демо-версии скачивание отключено и на макете стоит водяной знак. После оплаты и запуска выдаём чистый JPG 1080×1920 в 1 клик.</div>
     </div>
 
     <div class="preview-box">
       <canvas id="certCanvas" width="1080" height="1920"></canvas>
-      <p class="hint">На iPhone/Android можно также просто зажать картинку выше → «Сохранить в фото».</p>
+      <p class="hint">Демо-прототип: водяной знак убирается сразу после запуска рабочей версии.</p>
     </div>
   </div>
 
@@ -246,6 +272,8 @@
       }
     ];
 
+    const DEMO_LOCK = true;
+    const lockNote = document.getElementById('lockNote');
     const canvas = document.getElementById('certCanvas');
     const ctx = canvas.getContext('2d');
     const tierEl = document.getElementById('tier');
@@ -566,11 +594,38 @@
       ctx.fillStyle = '#2353a6';
       ctx.font = '600 23px "Montserrat", sans-serif';
       ctx.fillText('@coffeemetrika  ·  WhatsApp: +7 700 808-20-25', cx, footY + 196);
+
+      // 7. Demo watermark overlay across the whole certificate
+      if (DEMO_LOCK) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-28 * Math.PI / 180);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 44px "Montserrat", sans-serif';
+
+        for (let row = -5; row <= 5; row++) {
+          const y = row * 220;
+          ctx.fillStyle = 'rgba(23, 52, 108, 0.14)';
+          ctx.fillText('ДЕМО  ·  ОБРАЗЕЦ  ·  НЕ ДЛЯ ВЫДАЧИ  ·  ДЕМО', (row % 2) * 140, y);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.fillText('ДЕМО  ·  ОБРАЗЕЦ  ·  НЕ ДЛЯ ВЫДАЧИ  ·  ДЕМО', (row % 2) * 140 + 2, y + 2);
+        }
+        ctx.restore();
+      }
     }
 
     [tierEl, toEl, fromEl, validEl, codeEl].forEach((el) => el.addEventListener('input', render));
 
+    canvas.addEventListener('contextmenu', (e) => {
+      if (DEMO_LOCK) e.preventDefault();
+    });
+
     downloadBtn.addEventListener('click', () => {
+      if (DEMO_LOCK) {
+        lockNote.classList.add('show');
+        return;
+      }
       const t = TIERS[Number(tierEl.value)];
       const safeTo = toEl.value.trim().replace(/[^\wа-яА-ЯёЁ0-9]+/g, '_');
       const link = document.createElement('a');

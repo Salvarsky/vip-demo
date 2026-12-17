@@ -986,6 +986,102 @@
       color: var(--muted);
       margin-top: 7px;
     }
+
+    /* Demo lock modal */
+    .demo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 30, 62, 0.54);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .demo-modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .demo-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #f7f5ef;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1.5px solid rgba(35, 83, 166, 0.28);
+      border-radius: 20px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 24px 60px rgba(13, 29, 66, 0.32);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.28s var(--ease-apple);
+      text-align: center;
+    }
+
+    .demo-modal.open .demo-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .demo-modal-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--sky);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 11px;
+    }
+
+    .demo-modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .demo-modal-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .demo-modal-preview {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px dashed rgba(35, 83, 166, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .demo-modal-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #2758b0 0%, #173a7e 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .demo-modal-btn:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
@@ -1299,6 +1395,16 @@
       </button>
       <div class="cta-sub">Откроется WhatsApp · Оплата переводом на Kaspi</div>
     </div>
+
+    <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="demo-modal-card">
+        <span class="demo-modal-badge">Демо-версия</span>
+        <div class="demo-modal-title" id="demoModalTitle">Оформление отключено в демо</div>
+        <p class="demo-modal-text">В рабочей версии эта кнопка сразу откроет WhatsApp кофейни с готовым заказом клиента:</p>
+        <div class="demo-modal-preview" id="demoModalPreview"></div>
+        <button class="demo-modal-btn" id="demoModalClose" type="button">Понятно</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1474,6 +1580,16 @@
     recipientInput.addEventListener('input', updateLiveSign);
     senderInput.addEventListener('input', updateLiveSign);
 
+    const DEMO_LOCK = true;
+    const demoModal = document.getElementById('demoModal');
+    const demoModalPreview = document.getElementById('demoModalPreview');
+    const demoModalClose = document.getElementById('demoModalClose');
+
+    demoModalClose.addEventListener('click', () => demoModal.classList.remove('open'));
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) demoModal.classList.remove('open');
+    });
+
     buyBtn.addEventListener('click', () => {
       const card = cards[activeIndex];
       const name = card.dataset.name;
@@ -1483,6 +1599,13 @@
       let msg = `Здравствуйте! Хочу оформить новогодний сертификат Кофеметрики «${name}» за ${price}.`;
       if (to) msg += ` Кому: ${to}.`;
       if (from) msg += ` От кого: ${from}.`;
+
+      if (DEMO_LOCK) {
+        demoModalPreview.textContent = msg;
+        demoModal.classList.add('open');
+        return;
+      }
+
       window.open(`https://wa.me/77008082025?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
