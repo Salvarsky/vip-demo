@@ -528,16 +528,16 @@
         ctx.moveTo(cx - nameW / 2, 1412);
         ctx.quadraticCurveTo(cx, 1404, cx + nameW / 2, 1412);
         ctx.stroke();
-
-        if (from) {
-          ctx.fillStyle = '#5b6d8f';
-          ctx.font = '500 28px "Montserrat", sans-serif';
-          ctx.fillText(`От: ${from}`, cx, 1474);
-        }
       } else {
         ctx.fillStyle = '#8897b3';
         ctx.font = '500 28px "Montserrat", sans-serif';
         ctx.fillText('ПОЛУЧАТЕЛЬ:  ____________________________', cx, 1345);
+      }
+
+      if (from) {
+        ctx.fillStyle = '#5b6d8f';
+        ctx.font = '500 30px "Montserrat", sans-serif';
+        ctx.fillText(`От кого: ${from}`, cx, 1474);
       }
 
       // 6. Bottom info card (unique code, validity, address)
