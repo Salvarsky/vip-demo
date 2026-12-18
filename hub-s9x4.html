@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08080a">
+  <title>Salvarsky · Хаб проектов и сертификатов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #121216;
+      --surface-2: #19191f;
+      --white: #f5f5f7;
+      --muted: #9898a3;
+      --dim: #5e5e69;
+      --accent: #dc262f;
+      --green: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      min-height: 100vh;
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 14px calc(env(safe-area-inset-bottom, 0px) + 36px);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(220, 38, 47, 0.8);
+      flex-shrink: 0;
+    }
+
+    .sync-status {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .refresh-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .refresh-btn:hover { border-color: var(--border-hover); }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn.loading .spin { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Controls: search + filter pills */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input::placeholder { color: var(--dim); }
+    .search-input:focus { border-color: rgba(255, 255, 255, 0.3); }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--white);
+      color: #08080a;
+      border-color: var(--white);
+      font-weight: 700;
+    }
+
+    /* Tile grid (2 cols on phone, 3 on tablet/desktop) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 188px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.22s, transform 0.2s;
+    }
+
+    .tile:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    .tag.has-gen {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .tile-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .tile-path {
+      font-size: 10.5px;
+      color: var(--dim);
+      margin-bottom: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .link-btn {
+      flex: 1;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--white);
+      color: #08080a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.18s, transform 0.15s;
+    }
+
+    .link-btn:active { transform: scale(0.97); }
+
+    .link-btn.gen {
+      background: var(--surface-2);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .copy-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.18s, border-color 0.18s, transform 0.15s;
+    }
+
+    .copy-btn:hover { color: var(--white); border-color: var(--border-hover); }
+    .copy-btn:active { transform: scale(0.94); }
+    .copy-btn svg { width: 14px; height: 14px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+      transform: translateX(-50%) translateY(16px);
+      background: var(--white);
+      color: #08080a;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="title-group">
+        <h1><span class="dot"></span>Salvarsky · Проекты</h1>
+        <div class="sync-status" id="syncStatus">Загружаю список с GitHub...</div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button">
+        <span class="spin">↻</span>
+        <span>Обновить</span>
+      </button>
+    </header>
+
+    <div class="controls">
+      <input type="search" class="search-input" id="searchInput" placeholder="Поиск проекта..." autocomplete="off">
+      <div class="filters" id="filters">
+        <button class="pill active" data-filter="all" type="button">Все</button>
+        <button class="pill" data-filter="gen" type="button">С генератором</button>
+        <button class="pill" data-filter="demo" type="button">Только витрины</button>
+      </div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <div class="toast" id="toast">Ссылка скопирована</div>
+
+  <script>
+    const GITHUB_USER = 'Salvarsky';
+    const CACHE_KEY = 'salvarsky_hub_projects_v1';
+    const CACHE_TTL_MS = 5 * 60 * 1000;
+
+    // Pretty names & colors for known folders/repos; any new project gets auto-styled!
+    const META = {
+      'gift': { title: 'Salvarsky (свои съёмки)', color: '#b81d24', mono: 'SL', order: 1 },
+      'vip-demo/coffeemetrika': { title: 'Кофеметрика', color: '#2353a6', mono: 'КМ', order: 2 },
+      'vip-demo/27-beauty-lab': { title: '27 Beauty Lab', color: '#c85a93', mono: '27', order: 3 },
+      'vip-demo/golden-thai': { title: 'Golden Thai Spa', color: '#b6873b', mono: 'GT', order: 4 },
+      'vip-demo/beautymed': { title: 'Beautymed', color: '#0e2c6b', mono: 'BM', order: 5 },
+      'vip-demo/annavi': { title: 'Anna Vi Clinics', color: '#2c4a52', mono: 'AV', order: 6 },
+      'vip-demo/berloga': { title: 'Berloga Premium', color: '#a86932', mono: 'BP', order: 7 },
+      'vip-demo/aglamp': { title: 'Aglamp.kz', color: '#1b5944', mono: 'AG', order: 8 }
+    };
+
+    const FALLBACK_PROJECTS = [
+      { key: 'gift', title: 'Salvarsky (свои съёмки)', path: 'gift', storefront: 'https://salvarsky.github.io/gift/', generators: [{ name: 'make.html', url: 'https://salvarsky.github.io/gift/make.html' }] },
+      { key: 'vip-demo/coffeemetrika', title: 'Кофеметрика', path: 'vip-demo/coffeemetrika', storefront: 'https://salvarsky.github.io/vip-demo/coffeemetrika/', generators: [{ name: 'gen-k7m4.html', url: 'https://salvarsky.github.io/vip-demo/coffeemetrika/gen-k7m4.html' }] },
+      { key: 'vip-demo/27-beauty-lab', title: '27 Beauty Lab', path: 'vip-demo/27-beauty-lab', storefront: 'https://salvarsky.github.io/vip-demo/27-beauty-lab/', generators: [{ name: 'gen-27lab.html', url: 'https://salvarsky.github.io/vip-demo/27-beauty-lab/gen-27lab.html' }] },
+      { key: 'vip-demo/golden-thai', title: 'Golden Thai Spa', path: 'vip-demo/golden-thai', storefront: 'https://salvarsky.github.io/vip-demo/golden-thai/', generators: [] },
+      { key: 'vip-demo/beautymed', title: 'Beautymed', path: 'vip-demo/beautymed', storefront: 'https://salvarsky.github.io/vip-demo/beautymed/', generators: [] },
+      { key: 'vip-demo/annavi', title: 'Anna Vi Clinics', path: 'vip-demo/annavi', storefront: 'https://salvarsky.github.io/vip-demo/annavi/', generators: [] },
+      { key: 'vip-demo/berloga', title: 'Berloga Premium', path: 'vip-demo/berloga', storefront: 'https://salvarsky.github.io/vip-demo/berloga/', generators: [] },
+      { key: 'vip-demo/aglamp', title: 'Aglamp.kz', path: 'vip-demo/aglamp', storefront: 'https://salvarsky.github.io/vip-demo/aglamp/', generators: [] }
+    ];
+
+    const grid = document.getElementById('grid');
+    const syncStatus = document.getElementById('syncStatus');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = Array.from(document.querySelectorAll('.pill'));
+    const toast = document.getElementById('toast');
+
+    let allProjects = [];
+    let activeFilter = 'all';
+    let toastTimer = null;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+    }
+
+    function copyUrl(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Ссылка скопирована')).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Ссылка скопирована'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function prettifySlug(slug) {
+      return slug
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function autoColor(str) {
+      const palette = ['#2563eb', '#7c3aed', '#0d9488', '#d97706', '#db2777', '#4f46e5', '#059669'];
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % palette.length;
+      return palette[Math.abs(h)];
+    }
+
+    function autoMono(title) {
+      const words = title.replace(/[^a-zA-Zа-яА-ЯёЁ0-9\s]/g, '').trim().split(/\s+/);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return title.slice(0, 2).toUpperCase();
+    }
+
+    function isGeneratorFile(fileName) {
+      return /^(gen[-_].*|make|admin.*|.*sertif.*)\.html$/i.test(fileName);
+    }
+
+    function isHubFile(fileName) {
+      return /^hub[-_]?.*\.html$/i.test(fileName);
+    }
+
+    async function fetchFromGitHub() {
+      const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`, {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (!reposRes.ok) throw new Error(`GitHub API ${reposRes.status}`);
+      const repos = await reposRes.json();
+      const pagesRepos = repos.filter((r) => r.has_pages);
+
+      const projects = [];
+
+      await Promise.all(pagesRepos.map(async (repo) => {
+        const treeRes = await fetch(
+          `https://api.github.com/repos/${GITHUB_USER}/${repo.name}/git/trees/${repo.default_branch}?recursive=1`,
+          { headers: { 'Accept': 'application/vnd.github+json' } }
+        );
+        if (!treeRes.ok) return;
+        const treeData = await treeRes.json();
+        const htmlPaths = (treeData.tree || [])
+          .filter((item) => item.type === 'blob' && /\.html$/i.test(item.path))
+          .map((item) => item.path);
+
+        // Group HTML files by folder inside the repo
+        const groups = {};
+        for (const p of htmlPaths) {
+          const parts = p.split('/');
+          const fileName = parts.pop();
+          if (isHubFile(fileName)) continue;
+          const folder = parts.join('/');
+          if (!groups[folder]) groups[folder] = [];
+          groups[folder].push({ fileName, fullPath: p });
+        }
+
+        const hasSubfolders = Object.keys(groups).some((k) => k !== '');
+
+        for (const [folder, files] of Object.entries(groups)) {
+          // Skip root placeholder index.html in multi-project hub repos like vip-demo
+          if (folder === '' && hasSubfolders && repo.name === 'vip-demo') continue;
+
+          const baseUrl = `https://${GITHUB_USER.toLowerCase()}.github.io/${repo.name}/` + (folder ? `${encodeURI(folder)}/` : '');
+          const indexFile = files.find((f) => /^index\.html$/i.test(f.fileName));
+          const genFiles = files.filter((f) => isGeneratorFile(f.fileName));
+          const otherHtmls = files.filter((f) => !/^index\.html$/i.test(f.fileName) && !isGeneratorFile(f.fileName));
+
+          const storefront = indexFile
+            ? baseUrl
+            : (otherHtmls[0] ? baseUrl + encodeURI(otherHtmls[0].fileName) : null);
+
+          if (!storefront && genFiles.length === 0) continue;
+
+          const key = folder ? `${repo.name}/${folder}` : repo.name;
+          const meta = META[key] || {};
+          const rawSlug = folder ? folder.split('/').pop() : repo.name;
+          const title = meta.title || prettifySlug(rawSlug);
+
+          projects.push({
+            key,
+            title,
+            path: key,
+            storefront,
+            generators: genFiles.map((g) => ({
+              name: g.fileName,
+              url: baseUrl + encodeURI(g.fileName)
+            })),
+            order: meta.order || 99
+          });
+        }
+      }));
+
+      projects.sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title, 'ru'));
+      return projects;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    const copyIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allProjects.filter((p) => {
+        if (activeFilter === 'gen' && p.generators.length === 0) return false;
+        if (activeFilter === 'demo' && p.generators.length > 0) return false;
+        if (q && !p.title.toLowerCase().includes(q) && !p.path.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">Ничего не найдено</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const meta = META[p.key] || {};
+        const color = meta.color || autoColor(p.key);
+        const mono = meta.mono || autoMono(p.title);
+        const hasGen = p.generators.length > 0;
+        const badgeHtml = hasGen
+          ? `<span class="tag has-gen">+ Генератор</span>`
+          : `<span class="tag">Витрина</span>`;
+
+        const storefrontRow = p.storefront ? `
+          <div class="btn-row">
+            <a class="link-btn" href="${p.storefront}" target="_blank" rel="noopener noreferrer">Витрина ↗</a>
+            <button class="copy-btn" type="button" data-copy="${p.storefront}" title="Скопировать ссылку витрины">${copyIconSvg}</button>
+          </div>` : '';
+
+        const genRows = p.generators.map((g) => `
+          <div class="btn-row">
+            <a class="link-btn gen" href="${g.url}" target="_blank" rel="noopener noreferrer">Генератор ↗</a>
+            <button class="copy-btn" type="button" data-copy="${g.url}" title="Скопировать ссылку генератора">${copyIconSvg}</button>
+          </div>`).join('');
+
+        return `
+          <article class="tile">
+            <div>
+              <div class="tile-top">
+                <div class="monogram" style="background:${color}">${escapeHtml(mono)}</div>
+                ${badgeHtml}
+              </div>
+              <div class="tile-name">${escapeHtml(p.title)}</div>
+              <div class="tile-path">${escapeHtml(p.path)}</div>
+            </div>
+            <div class="actions">
+              ${storefrontRow}
+              ${genRows}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyUrl(btn.dataset.copy));
+      });
+    }
+
+    function updateStatusText(source, count, genCount, timeStr) {
+      syncStatus.textContent = `${count} проектов (${genCount} с генератором) · ${source}${timeStr ? ' · ' + timeStr : ''}`;
+    }
+
+    async function loadProjects(force = false) {
+      refreshBtn.classList.add('loading');
+
+      if (!force) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && cached.projects && cached.projects.length && (Date.now() - cached.ts < CACHE_TTL_MS)) {
+            allProjects = cached.projects;
+            const genCount = allProjects.filter((p) => p.generators.length > 0).length;
+            updateStatusText('кэш GitHub', allProjects.length, genCount, new Date(cached.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }));
+            renderGrid();
+            refreshBtn.classList.remove('loading');
+            return;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const projects = await fetchFromGitHub();
+        if (projects.length) {
+          allProjects = projects;
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), projects }));
+          const genCount = allProjects.filter((p) => p.generators.length > 0).length;
+          updateStatusText('авто с GitHub', allProjects.length, genCount, new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }));
+          renderGrid();
+        } else {
+          throw new Error('empty');
+        }
+      } catch (err) {
+        if (!allProjects.length) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            allProjects = (cached && cached.projects) ? cached.projects : FALLBACK_PROJECTS;
+          } catch (e) {
+            allProjects = FALLBACK_PROJECTS;
+          }
+        }
+        const genCount = allProjects.filter((p) => p.generators.length > 0).length;
+        updateStatusText('резервный список', allProjects.length, genCount, '');
+        renderGrid();
+      } finally {
+        refreshBtn.classList.remove('loading');
+      }
+    }
+
+    refreshBtn.addEventListener('click', () => loadProjects(true));
+    searchInput.addEventListener('input', renderGrid);
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        renderGrid();
+      });
+    });
+
+    loadProjects(false);
+  </script>
+</body>
+</html>
